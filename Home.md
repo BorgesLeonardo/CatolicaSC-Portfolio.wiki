@@ -22,3 +22,7 @@ O desenvolvimento de uma plataforma web de crowdfunding simplificada é signific
 - Implementar funcionalidades básicas como autenticação de usuários, listagem de projetos, registros de apoios, integração com sistema de pagamento
 - Criar uma interface clara, intuitiva e responsiva
 
+## Documentação adicional:
+
+
+
