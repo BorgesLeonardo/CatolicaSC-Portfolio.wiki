@@ -1,31 +1,31 @@
-# Especificação Técnica
+# 2. Especificação Técnica
 
-# Requisitos de Software
+# 2.1. Requisitos de Software
 
-## Lista de Requisitos
+## 2.1.1. Lista de Requisitos
 
 ### Requisitos Funcionais (RF):
 
 ### Requisitos Não-Funcionais (RNF):
 
-### Representação dos Requisitos
+### 2.1.2. Representação dos Requisitos
 
-# Considerações de Design
+# 2.2. Considerações de Design
 
-## Visão Inicial da Arquitetura
+## 2.2.1. Visão Inicial da Arquitetura
 
-## Padrões de Arquitetura
+## 2.2.2. Padrões de Arquitetura
 
-## Modelos C4
+## 2.2.3. Modelos C4
 
-## Modelagem Banco de Dados
+## 2.2.4. Modelagem Banco de Dados
 
-# Stack Tecnológica
+# 2.3. Stack Tecnológica
 
-## Linguagens de Programação
+## 2.3.1. Linguagens de Programação
 
-## Frameworks e Bibliotecas
+## 2.3.2. Frameworks e Bibliotecas
 
-## Ferramentas de Desenvolvimento e Gestão de Projetos
+## 2.3.3. Ferramentas de Desenvolvimento e Gestão de Projetos
 
-# Considerações de Segurança
+# 2.4. Considerações de Segurança
