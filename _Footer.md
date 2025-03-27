@@ -1,2 +1,4 @@
 > [!Note]
 > FAQ
+
+### Referências
