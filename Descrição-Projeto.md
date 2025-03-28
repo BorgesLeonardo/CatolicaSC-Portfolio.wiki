@@ -5,7 +5,7 @@ Este projeto tem como objetivo a criação de uma plataforma web de crowdfunding
 
 ## Problemas a Resolver
 > [!NOTE]  
-> Os principais problemas a serem abordados são:
+> Os principais problemas a serem resolvido são:
 > - Baixa visibilidade de projetos pequenos;
 > - Dificuldade para pessoas sem conhecimento técnico criarem campanhas;
 > - Nenhum controle pessoal sobre as próprias campanhas
@@ -13,7 +13,10 @@ Este projeto tem como objetivo a criação de uma plataforma web de crowdfunding
 
 ## Limitações
 > [!IMPORTANT]  
+> Problemas que o projeto não abordará:
 > - Não haverá sistema avançado de gerenciamento financeiro;
 > - Segurança limitada a boas práticas básicas (sem criptografia avançada ou autenticação multifator)
+> - Inicialmente, a aplicação estará disponível somente em português.
+> - Não haverá uma versão para dispositivos móveis disponível.
 
  
