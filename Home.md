@@ -23,6 +23,9 @@ O desenvolvimento de uma plataforma web de crowdfunding simplificada é signific
 - Criar uma interface clara, intuitiva e responsiva
 
 ## Documentação adicional:
+- [Descrição do Projeto](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/wiki/Descri%C3%A7%C3%A3o-Projeto)
+- [Especificação Técnica](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/wiki/Especifica%C3%A7%C3%A3o-T%C3%A9cnica)
+- [Próximos Passos](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/wiki/Pr%C3%B3ximos-Passos)
 
 
 
