@@ -4,6 +4,8 @@ Esta aplicação abordará uma estrutura geral monolítica, utilizando principal
 
 # 2.1. Requisitos de Software
 
+A seção de Requisitos de Software apresenta os componentes funcionais e não funcionais do software. Esses requisitos são fundamentais para assegurar que o aplicativo satisfaça as demandas dos usuários.
+
 ## 2.1.1. Lista de Requisitos
 
 ### Requisitos Funcionais (RF):
