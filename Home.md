@@ -16,7 +16,7 @@ O crowdfunding é uma técnica de financiamento coletivo que permite a colabora�
 
 Neste contexto, a criação de uma plataforma web de crowdfunding simplificada representa uma ótima chance de utilizar, na prática, os princípios básicos da Engenharia de Software.  Este tipo de sistema requer a aplicação de princípios cruciais como arquitetura de software, segurança da informação, administração e armazenamento de dados, design responsivo e experiência do usuário, além de favorecer a integração com serviços externos, tais como métodos de pagamento.
 
-Objetivo final do projeto é 
+Objetivo final do projeto é:
 
 - Desenvolver uma aplicação web que possibilite o cadastro, a visualização e o apoio financeiro a projetos de forma simples e acessível;
 - Implementar funcionalidades essenciais, como autenticação de usuários, listagem e detalhamento de projetos, registro de apoios e integração com um sistema de pagamento confiável;
