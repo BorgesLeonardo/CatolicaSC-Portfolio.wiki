@@ -31,20 +31,19 @@ Esta aplicação abordará uma estrutura geral monolítica, utilizando principal
 
 ### Requisitos Não-Funcionais (RNF):
 
-> **Interface responsiva (RNF01):** A aplicação deve adaptar-se automaticamente a diferentes tamanhos e resoluções de tela, garantindo usabilidade em desktops, tablets e smartphones.
+> **Interface responsiva (RNF01):** A aplicação deve adaptar-se automaticamente a diferentes tamanhos e resoluções de tela, garantindo usabilidade em desktops.
 >
 > **Segurança básica (RNF02):** As senhas dos usuários devem ser armazenadas de forma segura utilizando criptografia com bcrypt, e o sistema deve utilizar JWT para autenticação e controle de sessão.
 >
 > **Usabilidade (RNF03):** A interface do sistema deve ser intuitiva, com navegação fluida e acessível, proporcionando uma boa experiência mesmo para usuários sem experiência técnica.
 >
 > **Disponibilidade inicial (RNF04):** A aplicação será disponibilizada apenas em idioma português e acessível exclusivamente por navegadores web (sem versão mobile nativa).
-> **Escalabilidade limitada (RNF05):** Por se tratar de um projeto educacional, a arquitetura do sistema não será preparada inicialmente para suportar alta demanda de acessos simultâneos.
 >
-> Integração com serviço de pagamento (RNF06): A aplicação deve utilizar uma API externa confiável (como Mercado Pago ou Gerencianet) para geração de QR Codes e simulação de pagamentos.
+> Integração com serviço de pagamento (RNF05): A aplicação deve utilizar uma API externa confiável (como Mercado Pago) para geração de QR Codes e simulação de pagamentos.
 >
-> **Armazenamento persistente (RNF07):** Todos os dados do sistema (usuários, campanhas e apoios) devem ser armazenados de forma segura e persistente em um banco de dados relacional PostgreSQL.
+> **Armazenamento persistente (RNF06):** Todos os dados do sistema (usuários, campanhas e apoios) devem ser armazenados de forma segura e persistente em um banco de dados relacional PostgreSQL.
 >
-> **Documentação do código (RNF08):** O projeto deve conter documentação básica, incluindo comentários explicativos no código-fonte e um arquivo README com instruções de instalação e uso.
+> **Documentação do código (RNF07):** O projeto deve conter documentação básica, incluindo comentários explicativos no código-fonte e um arquivo README com instruções de instalação e uso.
 >
 
 ### 2.1.2. Representação dos Requisitos
