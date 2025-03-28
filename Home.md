@@ -12,15 +12,15 @@ Este documento apresenta os fundamentos teóricos e técnicos para o desenvolvim
 
 ## Introdução
 
-Crowdfunding é um método de financiamento coletivo que possibilita a participação voluntária de indivíduos em projetos de forma monetária. Com o progresso tecnológico, esse modelo tem ganhado popularidade através de plataformas online.
+O crowdfunding é uma técnica de financiamento coletivo que permite a colaboração voluntária de pessoas em projetos através de doações financeiras.  Com o progresso tecnológico e o aumento da conectividade digital, este modelo tornou-se popular globalmente, sobretudo por meio de plataformas digitais que simplificam a interação entre os idealizadores e os apoiadores.
 
-O desenvolvimento de uma plataforma web de crowdfunding simplificada é significativa para a Engenharia de Software, uma vez que incorpora conceitos cruciais como arquitetura de software, segurança, gestão de dados, design responsivo e integração com usuário. Trata-se de um projeto abrangente para propósitos educacionais e práticos.
+Neste contexto, a criação de uma plataforma web de crowdfunding simplificada representa uma ótima chance de utilizar, na prática, os princípios básicos da Engenharia de Software.  Este tipo de sistema requer a aplicação de princípios cruciais como arquitetura de software, segurança da informação, administração e armazenamento de dados, design responsivo e experiência do usuário, além de favorecer a integração com serviços externos, tais como métodos de pagamento.
 
-### Objetivos
+Objetivo final do projeto é 
 
-- Desenvolver uma aplicação web que permita cadastro, visualização e apoio a projetos de forma monetária
-- Implementar funcionalidades básicas como autenticação de usuários, listagem de projetos, registros de apoios, integração com sistema de pagamento
-- Criar uma interface clara, intuitiva e responsiva
+- Desenvolver uma aplicação web que possibilite o cadastro, a visualização e o apoio financeiro a projetos de forma simples e acessível;
+- Implementar funcionalidades essenciais, como autenticação de usuários, listagem e detalhamento de projetos, registro de apoios e integração com um sistema de pagamento confiável;
+- Criar uma interface moderna, clara e responsiva, garantindo uma experiência de uso intuitiva em diferentes dispositivos e tamanhos de tela.
 
 ## Documentação adicional:
 - [Descrição do Projeto](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/wiki/Descri%C3%A7%C3%A3o-Projeto)
