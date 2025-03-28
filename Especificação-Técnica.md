@@ -8,27 +8,44 @@ Esta aplicação abordará uma estrutura geral monolítica, utilizando principal
 
 ### Requisitos Funcionais (RF):
 
-> **Cadastro de usuários (RF01):** O sistema deve permitir que novos usuários se cadastrem informando nome, e-mail e senha.
+> **Cadastro de usuários (RF01):** O sistema deve possibilitar que novos usuários efetuem seu registro fornecendo nome completo, endereço de e-mail válido e uma senha segura, validando os campos necessários.
 >
-> **Autenticação de usuários (RF02):** O sistema deve permitir que usuários façam login utilizando e-mail e senha.
+> **Autenticação de usuários (RF02):** O sistema deve possibilitar o acesso de usuários através de e-mail e senha, gerando um token de autenticação (JWT) para utilização das funcionalidades limitadas.
 >
-> **Criação de projetos/campanhas (RF03):** O usuário autenticado deve poder cadastrar campanhas com título, descrição, meta de valor, data final e imagem.
+> **Criação de projetos/campanhas (RF03):** Devem ser permitidos aos usuários autenticados a criação de novas campanhas, incluindo título, descrição, objetivo financeiro, prazo final e imagem ilustrativa.
 >
-> **Edição e exclusão de projetos (RF04):** O usuário deve poder editar ou excluir suas próprias campanhas.
+> **Edição e exclusão de projetos (RF04):** O sistema deve permitir que os autores editem ou excluam suas próprias campanhas, desde que ainda não tenham sido finalizadas.
 >
-> **Listagem de campanhas (RF05):** O sistema deve listar todas as campanhas disponíveis com informações básicas (título, imagem, porcentagem da meta).
+> **Listagem de campanhas (RF05):** O sistema deve exibir uma listagem com todas as campanhas ativas, apresentando informações resumidas como título, imagem, e percentual da meta atingida.
 >
-> **Visualização de campanha (RF06):** O sistema deve exibir detalhes de uma campanha selecionada (descrição completa, valor arrecadado, autor, etc...).
+> **Visualização de campanha (RF06):** O sistema deve exibir uma página de detalhes da campanha, contendo título, descrição completa, valor arrecadado, criador da campanha, prazo final e botão de apoio.
 >
-> **Apoio a campanhas (RF07):** O sistema deve permitir que usuários apoiem campanhas com valores financeiros.
+> **Apoio a campanhas (RF07):** O sistema deve permitir que qualquer usuário autenticado realize contribuições financeiras para campanhas disponíveis.
 >
-> **Registro de apoios (RF08):** O sistema deve registrar cada apoio feito, vinculando-o ao usuário e à campanha correspondente.
+> **Registro de apoios (RF08):** Cada apoio realizado deve ser registrado no sistema, relacionando o usuário contribuinte, a campanha apoiada, o valor doado e a data da transação.
 >
-> **Dashboard do usuário (RF09):** O sistema deve exibir ao usuário logado um painel com seus projetos e apoios realizados.
+> **Dashboard do usuário (RF09):** O sistema deve apresentar um painel exclusivo para cada usuário, com informações sobre campanhas criadas, valores arrecadados e apoios realizados.
 >
-> **Geração de QR Code para pagamento (RF10):** O sistema deve gerar um QR Code com base no valor de apoio e dados da campanha.
+> **Geração de QR Code para pagamento (RF10):** Ao confirmar um apoio, o sistema deve gerar um QR Code contendo os dados de pagamento para facilitar a transação via plataformas integradas.
+>
 
 ### Requisitos Não-Funcionais (RNF):
+
+> **Interface responsiva (RNF01):** A aplicação deve adaptar-se automaticamente a diferentes tamanhos e resoluções de tela, garantindo usabilidade em desktops, tablets e smartphones.
+>
+> **Segurança básica (RNF02):** As senhas dos usuários devem ser armazenadas de forma segura utilizando criptografia com bcrypt, e o sistema deve utilizar JWT para autenticação e controle de sessão.
+>
+> **Usabilidade (RNF03):** A interface do sistema deve ser intuitiva, com navegação fluida e acessível, proporcionando uma boa experiência mesmo para usuários sem experiência técnica.
+>
+> **Disponibilidade inicial (RNF04):** A aplicação será disponibilizada apenas em idioma português e acessível exclusivamente por navegadores web (sem versão mobile nativa).
+> **Escalabilidade limitada (RNF05):** Por se tratar de um projeto educacional, a arquitetura do sistema não será preparada inicialmente para suportar alta demanda de acessos simultâneos.
+>
+> Integração com serviço de pagamento (RNF06): A aplicação deve utilizar uma API externa confiável (como Mercado Pago ou Gerencianet) para geração de QR Codes e simulação de pagamentos.
+>
+> **Armazenamento persistente (RNF07):** Todos os dados do sistema (usuários, campanhas e apoios) devem ser armazenados de forma segura e persistente em um banco de dados relacional PostgreSQL.
+>
+> **Documentação do código (RNF08):** O projeto deve conter documentação básica, incluindo comentários explicativos no código-fonte e um arquivo README com instruções de instalação e uso.
+>
 
 ### 2.1.2. Representação dos Requisitos
 
