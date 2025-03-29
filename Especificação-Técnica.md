@@ -64,8 +64,44 @@ A seção de Requisitos de Software apresenta os componentes funcionais e não f
 
 ## 2.3.1. Linguagens de Programação
 
+> - **JavaScript:** Linguagem amplamente utilizada no desenvolvimento web, aplicada no backend com Node.js. Sua flexibilidade permite criar aplicações interativas, com foco na lógica de negócio e comunicação com o banco de dados.
+>
+> - **TypeScript:** Utilizado no frontend com Quasar (Vue 3), proporciona tipagem estática, melhorando a legibilidade e escalabilidade do código, além de oferecer maior segurança durante o desenvolvimento.
+>
 ## 2.3.2. Frameworks e Bibliotecas
 
+> - **Quasar Framework (Vue.js):** Framework baseado em Vue.js utilizado no desenvolvimento do frontend. Permite a criação de interfaces modernas, responsivas e com excelente performance, além de oferecer integração com diversos recursos como temas escuros, responsividade e animações.
+>
+> - **Node.js + Express:** Utilizados no backend para criação da API RESTful que gerencia usuários, campanhas e apoios. O Express facilita a estruturação das rotas e middleware.
+>
+> - **PostgreSQL:** Banco de dados relacional utilizado para armazenar de forma estruturada e persistente os dados da aplicação, como usuários, campanhas e doações.
+>
+> - **Prisma ORM:** Ferramenta de mapeamento objeto-relacional que facilita o acesso e manipulação do banco de dados PostgreSQL, reduzindo erros e acelerando o desenvolvimento backend.
+>
+> - **Bcrypt.js:** Biblioteca utilizada para criptografar as senhas dos usuários de forma segura antes de armazená-las no banco de dados.
+>
+> - **JWT (JSON Web Token):** Utilizado para autenticação e controle de sessão dos usuários, garantindo a segurança das operações privadas da plataforma.
+>
+> - **Mercado Pago SDK:** Biblioteca responsável pela integração com o sistema de pagamento, permitindo a geração de QR Codes para doações e simulações de pagamento.
+>
+> - **Axios:** Utilizado no frontend para comunicação HTTP entre o Quasar e o backend Node.js.
+>
+> - **Vue Router:** Biblioteca que permite a navegação entre páginas no frontend, com rotas protegidas para usuários autenticados.
+>
 ## 2.3.3. Ferramentas de Desenvolvimento e Gestão de Projetos
 
+> **Git:** Ferramenta de controle de versão utilizada para gerenciar o histórico de alterações do código-fonte e facilitar o trabalho colaborativo.
+>
+> **GitHub:** Plataforma utilizada para hospedagem do repositório do projeto, documentação (README.md), controle de atividades (Issues), automações (Actions) e versionamento.
+>
+> **ESLint + Prettier:** Ferramentas de análise e padronização de código para garantir um estilo limpo, legível e uniforme entre os desenvolvedores.
+>
+> **Postman:** Utilizado para testar manualmente as rotas da API, verificar retornos esperados e simular autenticações e requisições.
+>
+> **GitHub Projects:** Utilizado para gestão de tarefas, organização de entregas e acompanhamento das fases do projeto.
+
 # 2.4. Considerações de Segurança
+
+**Autenticação Segura:** Utilizar métodos de autenticação para garantir que o usuário tenha acesso seguro à sua conta. Isso inclui a verificação de sua identidade protegida por técnicas de autenticação. É utilizada a integração com a tecnologia JWT (JSON Web Token) e criptografia de senhas com Bcrypt para garantir a autenticação segura dos usuários.
+
+**Pagamento Seguro:** Utilizar métodos de verificação para garantir que o usuário tenha acesso seguro à área de apoio financeiro aos projetos. Isso inclui a geração de QR Codes únicos vinculados à conta autenticada do usuário. É utilizada a integração com a tecnologia Mercado Pago para garantir um método de pagamento seguro e confiável.
