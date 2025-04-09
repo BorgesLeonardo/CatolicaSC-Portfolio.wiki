@@ -30,7 +30,7 @@ A seção de Requisitos de Software apresenta os componentes funcionais e não f
 >
 > **Geração de QR Code para pagamento (RF10):** Ao confirmar um apoio, o sistema deve gerar um QR Code contendo os dados de pagamento para facilitar a transação via plataformas integradas.
 >
-> **Sistema de Comentários (RF11):** O sistema possibilitará a participação de usuários autenticados nas campanhas, mostrando o conteúdo do comentário, a data e hora de publicação, além do nome do usuário.  Os comentários estarão acessíveis a todos os utilizadores e vinculados à campanha em questão.  O autor da campanha ou os administradores têm o poder de eliminar comentários, registrando no sistema a data e a razão da exclusão.
+> **Sistema de Comentários (RF11):** O sistema de comentários deverá possibilitar a participação de usuários autenticados nas campanhas, mostrando o conteúdo do comentário, a data e hora de publicação, além do nome do usuário. 
 >
 
 ### Requisitos Não-Funcionais (RNF):
