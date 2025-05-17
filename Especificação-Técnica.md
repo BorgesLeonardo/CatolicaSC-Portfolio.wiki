@@ -55,11 +55,21 @@ A seção de Requisitos de Software apresenta os componentes funcionais e não f
 # 2.2. Considerações de Design
 
 ## 2.2.1. Visão Inicial da Arquitetura
+>
+Nesta seção, são exploradas as considerações técnicas e práticas que guiarão o desenvolvimento da aplicação web de crowdfunding simplificado. Serão abordados aspectos relacionados à arquitetura de software monolítica, usabilidade, experiência do usuário e design visual intuitivo e responsivo. O banco de dados será implementado utilizando PostgreSQL, com armazenamento persistente, e a aplicação contará com integração ao sistema de pagamento Mercado Pago para realizar transações seguras via QR Codes.
+>
 
 >
 ![ArquiteturaSimples drawio (1)](https://github.com/user-attachments/assets/1fb1398f-2ca9-427e-b196-54b02b8ecb79)
 >
+>A Figura 4 apresenta uma visão simplificada da arquitetura proposta para o sistema de crowdfunding. Nesse modelo, os usuários interagem com a plataforma através de navegadores web, enviando requisições para acessar as funcionalidades disponíveis.
+>A aplicação será estruturada de forma monolítica, processando as requisições de maneira integrada e fornecendo respostas eficazes para as funcionalidades definidas. Para isso, o sistema será dividido em três camadas principais que colaboram entre si:
 
+> - **Camada de Interface Gráfica (Frontend):** responsável pela interação direta com os usuários, implementando uma interface visual moderna, intuitiva e responsiva utilizando o framework Quasar (Vue.js). Nesta camada serão aplicadas regras básicas de validação e apresentação das informações ao usuário final.
+
+> - **Camada de Serviço (Backend):** desenvolvida em Node.js com Express, esta camada realiza o processamento lógico das requisições, conecta a aplicação ao banco de dados PostgreSQL e integra serviços externos essenciais, como o sistema de pagamento Mercado Pago, para gerar QR Codes e gerenciar transações financeiras.
+
+> - **Camada de Acesso aos Dados (Persistência):** utiliza PostgreSQL para o armazenamento persistente das informações relacionadas a usuários, campanhas e contribuições financeiras, garantindo recuperação rápida e confiável dos dados necessários para a operação contínua da aplicação. A interação com o banco de dados será facilitada pelo uso do Prisma ORM.
 
 
 
