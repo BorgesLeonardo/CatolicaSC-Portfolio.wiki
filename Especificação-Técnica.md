@@ -56,7 +56,11 @@ A seção de Requisitos de Software apresenta os componentes funcionais e não f
 
 ## 2.2.1. Visão Inicial da Arquitetura
 
-![Diagrama sem nome drawio](https://github.com/user-attachments/assets/e001c7b1-899e-4b4f-8064-bb7d05b55cf6)
+>
+![ArquiteturaSimples drawio (1)](https://github.com/user-attachments/assets/1fb1398f-2ca9-427e-b196-54b02b8ecb79)
+>
+
+
 
 
 ## 2.2.2. Padrões de Arquitetura
