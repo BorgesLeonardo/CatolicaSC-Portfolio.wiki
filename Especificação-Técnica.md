@@ -60,7 +60,9 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 >
 
 >
-![ArquiteturaSimples drawio (1)](https://github.com/user-attachments/assets/1fb1398f-2ca9-427e-b196-54b02b8ecb79)
+
+![visaoArquiteturaSimples drawio](https://github.com/user-attachments/assets/698b1b07-1f31-479a-a30a-e797f65b03c2)
+
 >
 >A Figura 4 apresenta uma visão simplificada da arquitetura proposta para o sistema de crowdfunding. Nesse modelo, os usuários interagem com a plataforma através de navegadores web, enviando requisições para acessar as funcionalidades disponíveis.
 >A aplicação será estruturada de forma monolítica, processando as requisições de maneira integrada e fornecendo respostas eficazes para as funcionalidades definidas. Para isso, o sistema será dividido em três camadas principais que colaboram entre si:
