@@ -58,7 +58,7 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 >
 ## 2.2.1. Visão Inicial da Arquitetura
 >
-![VisaoArqSimples drawio](![image](https://github.com/user-attachments/assets/e1a0fdf1-29da-4f80-9059-097747672b03))
+![ChatGPT Image 28 de mai  de 2025, 19_14_22](https://github.com/user-attachments/assets/5fbeaaac-4f95-4ab5-a558-20f7b4a9a0d2)
  
 A **Figura 4** apresenta uma visão simplificada da arquitetura proposta para o sistema de crowdfunding. Nesse modelo, os usuários interagem com a plataforma através de navegadores web, enviando requisições para acessar as funcionalidades disponíveis.
 >
