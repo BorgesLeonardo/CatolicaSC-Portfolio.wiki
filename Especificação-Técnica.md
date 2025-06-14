@@ -74,6 +74,12 @@ A aplicação será estruturada de forma monolítica, processando as requisiçõ
 
 ## 2.2.2. Padrões de Arquitetura
 
+- **RESTful APIs** 
+- **Aplicação Monolítica**
+- **Single Page Application (SPA)** 
+- **Autenticação baseada em Token (JWT)** 
+- **Separação de Responsabilidades (MVC)** 
+
 ## 2.2.3. Modelos C4
 
 ## 2.2.4. Modelagem Banco de Dados
