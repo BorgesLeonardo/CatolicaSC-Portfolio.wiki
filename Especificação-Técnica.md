@@ -82,6 +82,73 @@ A aplicação será estruturada de forma monolítica, processando as requisiçõ
 
 ## 2.2.3. Modelos C4
 
+Os modelos C4[2] (Context, Containers, Components, Code) oferecem uma estrutura robusta para detalhar a arquitetura de um sistema em diferentes níveis de abstração.
+
+---
+
+### Contexto (Context) – Nível 1  
+>
+<p align="center">
+  <img src="![C4-1](https://github.com/user-attachments/assets/8640d9ff-fd63-47b8-bbbd-6574d4762206)" alt="Modelo C4 - Contexto" />
+  <br/>
+  <em>Figura 1: Diagrama de Contexto da Plataforma de Crowdfunding Simplificada</em>
+</p>
+
+A **Figura 5** apresenta o diagrama de contexto da **Plataforma de Crowdfunding Simplificada**, destacando o ator principal e os sistemas externos que interagem com a plataforma.  
+Os elementos identificados são:
+
+- **Usuário** («person»): ator externo que acessa a plataforma via navegador para criar projetos e realizar doações.  
+- **Plataforma de Crowdfunding Simplificada** («system»): núcleo do sistema, responsável por permitir a criação de projetos e o recebimento de contribuições financeiras via QR Code.  
+- **PostgreSQL** («external_system»): banco de dados relacional onde são armazenadas as informações de usuários, projetos e doações.  
+- **Gateway de Pagamento** («external_system»): serviço externo que gera QR Codes e processa pagamentos.  
+- **Serviço de Email** («external_system»): serviço externo responsável pelo envio de emails de confirmação de cadastro e de doações.  
+
+### Contêineres (Containers) – Nível 2  
+![C4-2](https://github.com/user-attachments/assets/8aa9e877-2025-4d85-b1df-04ec949c900e)
+**Figura 6: Modelo C4 (Contêineres)** 
+
+A **Figura 6** detalha a arquitetura em contêineres da plataforma, mostrando os componentes de infraestrutura e suas interações.  
+Os contêineres destacados são:
+
+- **Frontend Web** («container»): implementado em Vue.js + Quasar, fornece a interface responsiva onde o usuário cria projetos, visualiza detalhes e inicia doações.  
+- **API Backend** («container»): desenvolvido em Node.js + Express, gerencia a lógica de negócio, expõe endpoints REST e orquestra chamadas aos demais contêineres.  
+- **PostgreSQL** («container»): banco de dados relacional interno que armazena usuários, projetos e doações.  
+- **Gateway de Pagamento** («external_container»): serviço externo usado pelo backend para gerar QR Codes e processar transações.  
+- **Serviço de Email** («external_container»): serviço SMTP/REST usado para enviar confirmações de cadastro e doação.  
+
+**Fluxo de interação:**  
+1. O **Usuário** acessa o **Frontend Web** e dispara requisições REST para todas as operações.  
+2. O **Frontend Web** envia chamadas ao **API Backend**.  
+3. O **API Backend** realiza CRUD no **PostgreSQL**, solicita geração de QR Code ao **Gateway de Pagamento** e envia confirmações via **Serviço de Email**.  
+
+---
+
+### Componentes (Components) – Nível 3  
+![C4-3](https://github.com/user-attachments/assets/57172174-5c4e-4464-b3cd-7ed696da5b2f)
+**Figura 7: Modelo C4 (Componentes)**  
+
+A **Figura 7** apresenta o diagrama de componentes dentro do contêiner **API Backend**, detalhando cada módulo e suas responsabilidades.  
+Os componentes descritos são:
+
+- **ControllerUsuario** («Express Controller»): gerencia rotas de login e cadastro de usuários.  
+- **AuthMiddleware** («Express Middleware»): valida tokens JWT em todas as requisições protegidas.  
+- **AuthService** («Service»): lógica de geração e validação de tokens JWT.  
+- **UserModel** («ORM Model»): define o esquema de persistência de usuários.  
+
+- **ControllerProjeto** («Express Controller»): gerencia rotas CRUD de projetos.  
+- **ProjectService** («Service»): regras de negócio de projetos.  
+- **ProjectModel** («ORM Model»): define o esquema de persistência de projetos.  
+
+- **ControllerDoacao** («Express Controller»): gerencia operações de doação, incluindo solicitação de QR Code e confirmação de pagamento.  
+- **DonationService** («Service»): regras de negócio de doações.  
+- **QRCodeService** («Service»): responsável pela geração de QR Codes para pagamentos.  
+- **DonationModel** («ORM Model»): define o esquema de persistência de doações.  
+
+**Interações principais:**  
+- Os **Controllers** recebem requisições REST e chamam os **Services** correspondentes.  
+- Os **Services** realizam operações CRUD nos **Models** ou acionam o **QRCodeService**.  
+- O **AuthMiddleware** intercepta requisições protegidas e delega a validação ao **AuthService**.  
+
 ## 2.2.4. Modelagem Banco de Dados
 
 # 2.3. Stack Tecnológica
