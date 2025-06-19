@@ -74,7 +74,7 @@ A Figura 1 apresenta as funcionalidades disponíveis ao ator **Visitante**, sem 
 ### Diagrama de Caso de Uso – Usuário Autenticado
 
 <p align="center">
-  <img src="./imagens/Diagrama de caso de uso - 2.png" 
+  <img src="imagens/usuarioautenticado.png" 
    alt="Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding" />
 </p>
 
@@ -92,7 +92,7 @@ A Figura 2 ilustra as funcionalidades acessíveis ao ator **Usuário Autenticado
 ### Diagrama de Caso de Uso – Apoio a Campanhas
 
 <p align="center">
-  <img src="./imagens/Diagrama de caso de uso - 4.png" 
+  <img src="imagens/apoioecampanhas.png" 
    alt="Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding" />
 </p>
 
@@ -114,7 +114,7 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 ## 2.2.1. Visão Inicial da Arquitetura
 >
 <p align="center">
-  <img src=".imagens/arquiteturabase.png" 
+  <img src="imagens/arquitetura.png" 
    alt="Figura 4: Visão Arquitetura Simples" />
 </p>
  
@@ -147,7 +147,7 @@ Os modelos C4[2] (Context, Containers, Components, Code) oferecem uma estrutura 
 ### Contexto (Context) – Nível 1  
 >
 <p align="center">
-  <img src="/imagens/C4-1.png" alt="Modelo C4 - Contexto" />
+  <img src="imagens/contexto.png" alt="Modelo C4 - Contexto" />
   <br/>
   <em>Figura 5: Diagrama de Contexto da Plataforma de Crowdfunding Simplificada</em>
 </p>
@@ -164,7 +164,7 @@ Os elementos identificados são:
 ### Contêineres (Containers) – Nível 2  
 >
 <p align="center">
-  <img src="./imagens/C4-2.png" alt="Modelo C4 - Contêineres" />
+  <img src="imagens/conteineres.png" alt="Modelo C4 - Contêineres" />
   <br/>
   <em>Figura 6: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em>
 </p>
@@ -188,7 +188,7 @@ Os contêineres destacados são:
 ### Componentes (Components) – Nível 3
 >  
 <p align="center">
-  <img src="./imagens/C4-3.png" alt="Modelo C4 - Componentes" />
+  <img src="imagens/componentes.png" alt="Modelo C4 - Componentes" />
   <br/>
   <em>Figura 7: Diagrama de Componentes do API Backend</em>
 </p>
