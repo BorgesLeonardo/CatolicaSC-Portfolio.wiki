@@ -59,10 +59,8 @@ Nesta seção, é abordada a representação dos Requisitos Funcionais (RFs) por
 ### Diagrama de Caso de Uso – Acesso Público
 >
 <p align="center">
-  <img src="imagens/Diagrama de caso de uso - 1.png" 
+  <img src="./imagens/Diagrama de caso de uso - 1.png" 
    alt="Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding" />
-  <br/>
-  <em>Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding</em>
 </p>
 
 A Figura 1 apresenta as funcionalidades disponíveis ao ator **Visitante**, sem necessidade de autenticação:
@@ -76,10 +74,8 @@ A Figura 1 apresenta as funcionalidades disponíveis ao ator **Visitante**, sem 
 ### Diagrama de Caso de Uso – Usuário Autenticado
 
 <p align="center">
-  <img src="imagens/Diagrama de caso de uso - 2.png" 
+  <img src="./imagens/Diagrama de caso de uso - 2.png" 
    alt="Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding" />
-  <br/>
-  <em>Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding</em>
 </p>
 
 A Figura 2 ilustra as funcionalidades acessíveis ao ator **Usuário Autenticado**:
@@ -96,10 +92,8 @@ A Figura 2 ilustra as funcionalidades acessíveis ao ator **Usuário Autenticado
 ### Diagrama de Caso de Uso – Apoio a Campanhas
 
 <p align="center">
-  <img src="imagens/Diagrama de caso de uso - 4.png" 
+  <img src="./imagens/Diagrama de caso de uso - 4.png" 
    alt="Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding" />
-  <br/>
-  <em>Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding</em>
 </p>
 
 A Figura 3 detalha o fluxo de **Apoio a Campanhas**, envolvendo dois atores (**Usuário Autenticado** e **Provedor de Pagamento**):
@@ -119,7 +113,10 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 >
 ## 2.2.1. Visão Inicial da Arquitetura
 >
-![ChatGPT Image 28 de mai  de 2025, 19_14_22](https://github.com/user-attachments/assets/5fbeaaac-4f95-4ab5-a558-20f7b4a9a0d2)
+<p align="center">
+  <img src=".imagens/arquiteturabase.png" 
+   alt="Figura 4: Visão Arquitetura Simples" />
+</p>
  
 A **Figura 4** apresenta uma visão simplificada da arquitetura proposta para o sistema de crowdfunding. Nesse modelo, os usuários interagem com a plataforma através de navegadores web, enviando requisições para acessar as funcionalidades disponíveis.
 >
