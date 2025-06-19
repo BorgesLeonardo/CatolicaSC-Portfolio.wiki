@@ -57,11 +57,12 @@ Nesta seção, é abordada a representação dos Requisitos Funcionais (RFs) por
 ---
 
 ### Diagrama de Caso de Uso – Acesso Público
->
+
 <p align="center">
-  <img src="imagens/acessopublico.png" 
-   alt="Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding" />
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/acessopublico.png?raw=true" 
+   alt="Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding" width="600">
 </p>
+<p align="center"><em>Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding</em></p>
 
 A Figura 1 apresenta as funcionalidades disponíveis ao ator **Visitante**, sem necessidade de autenticação:
 
@@ -74,9 +75,10 @@ A Figura 1 apresenta as funcionalidades disponíveis ao ator **Visitante**, sem 
 ### Diagrama de Caso de Uso – Usuário Autenticado
 
 <p align="center">
-  <img src="imagens/usuarioautenticado.png" 
-   alt="Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding" />
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/usuarioautenticado.png?raw=true" 
+   alt="Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding" width="600">
 </p>
+<p align="center"><em>Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding</em></p>
 
 A Figura 2 ilustra as funcionalidades acessíveis ao ator **Usuário Autenticado**:
 
@@ -92,9 +94,10 @@ A Figura 2 ilustra as funcionalidades acessíveis ao ator **Usuário Autenticado
 ### Diagrama de Caso de Uso – Apoio a Campanhas
 
 <p align="center">
-  <img src="imagens/apoioecampanhas.png" 
-   alt="Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding" />
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/apoioecampanhas.png?raw=true" 
+   alt="Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding" width="600">
 </p>
+<p align="center"><em>Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding</em></p>
 
 A Figura 3 detalha o fluxo de **Apoio a Campanhas**, envolvendo dois atores (**Usuário Autenticado** e **Provedor de Pagamento**):
 
@@ -112,11 +115,12 @@ Com esses três diagramas, temos uma visão completa dos Requisitos Funcionais d
 Nesta seção, são exploradas as considerações técnicas e práticas que guiarão o desenvolvimento da aplicação web de crowdfunding simplificado. Serão abordados aspectos relacionados à arquitetura de software monolítica, usabilidade, experiência do usuário e design visual intuitivo e responsivo. O banco de dados será implementado utilizando PostgreSQL, com armazenamento persistente, e a aplicação contará com integração ao sistema de pagamento Mercado Pago para realizar transações seguras via QR Codes.
 >
 ## 2.2.1. Visão Inicial da Arquitetura
->
+
 <p align="center">
-  <img src="imagens/arquitetura.png" 
-   alt="Figura 4: Visão Arquitetura Simples" />
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/arquitetura.png?raw=true" 
+   alt="Figura 4: Visão Arquitetura Simples" width="600">
 </p>
+<p align="center"><em>Figura 4: Visão Arquitetura Simples</em></p>
  
 A **Figura 4** apresenta uma visão simplificada da arquitetura proposta para o sistema de crowdfunding. Nesse modelo, os usuários interagem com a plataforma através de navegadores web, enviando requisições para acessar as funcionalidades disponíveis.
 >
@@ -145,12 +149,12 @@ Os modelos C4[2] (Context, Containers, Components, Code) oferecem uma estrutura 
 ---
 
 ### Contexto (Context) – Nível 1  
->
+
 <p align="center">
-  <img src="imagens/contexto.png" alt="Modelo C4 - Contexto" />
-  <br/>
-  <em>Figura 5: Diagrama de Contexto da Plataforma de Crowdfunding Simplificada</em>
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/contexto.png?raw=true" 
+   alt="Figura 5: Diagrama de Contexto da Plataforma de Crowdfunding Simplificada" width="600">
 </p>
+<p align="center"><em>Figura 5: Diagrama de Contexto da Plataforma de Crowdfunding Simplificada</em></p>
 
 A **Figura 5** apresenta o diagrama de contexto da **Plataforma de Crowdfunding Simplificada**, destacando o ator principal e os sistemas externos que interagem com a plataforma.  
 Os elementos identificados são:
@@ -162,12 +166,12 @@ Os elementos identificados são:
 - **Serviço de Email** («external_system»): serviço externo responsável pelo envio de emails de confirmação de cadastro e de doações.  
 
 ### Contêineres (Containers) – Nível 2  
->
+
 <p align="center">
-  <img src="imagens/conteineres.png" alt="Modelo C4 - Contêineres" />
-  <br/>
-  <em>Figura 6: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em>
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/conteineres.png?raw=true" 
+   alt="Figura 6: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
 </p>
+<p align="center"><em>Figura 6: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em></p>
 
 A **Figura 6** detalha a arquitetura em contêineres da plataforma, mostrando os componentes de infraestrutura e suas interações.  
 Os contêineres destacados são:
@@ -186,12 +190,12 @@ Os contêineres destacados são:
 ---
 
 ### Componentes (Components) – Nível 3
->  
+
 <p align="center">
-  <img src="imagens/componentes.png" alt="Modelo C4 - Componentes" />
-  <br/>
-  <em>Figura 7: Diagrama de Componentes do API Backend</em>
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/componentes.png?raw=true" 
+   alt="Figura 7: Diagrama de Componentes do API Backend" width="600">
 </p>
+<p align="center"><em>Figura 7: Diagrama de Componentes do API Backend</em></p>
 
 A **Figura 7** apresenta o diagrama de componentes dentro do contêiner **API Backend**, detalhando cada módulo e suas responsabilidades.  
 Os componentes descritos são:
