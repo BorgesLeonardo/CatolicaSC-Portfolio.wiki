@@ -59,7 +59,7 @@ Nesta seção, é abordada a representação dos Requisitos Funcionais (RFs) por
 ### Diagrama de Caso de Uso – Acesso Público
 >
 <p align="center">
-  <img src="./imagens/Diagrama de caso de uso - 1.png" 
+  <img src="imagens/acessopublico.png" 
    alt="Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding" />
 </p>
 
