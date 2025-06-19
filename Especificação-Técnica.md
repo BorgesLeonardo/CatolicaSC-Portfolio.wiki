@@ -57,10 +57,13 @@ Nesta seção, é abordada a representação dos Requisitos Funcionais (RFs) por
 ---
 
 ### Diagrama de Caso de Uso – Acesso Público
-
-![Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding](./imagns/CU-1.png)
-
-_Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding_
+>
+<p align="center">
+  <img src="imagens/Diagrama de caso de uso - 1.png" 
+   alt="Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding" />
+  <br/>
+  <em>Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding</em>
+</p>
 
 A Figura 1 apresenta as funcionalidades disponíveis ao ator **Visitante**, sem necessidade de autenticação:
 
@@ -72,9 +75,12 @@ A Figura 1 apresenta as funcionalidades disponíveis ao ator **Visitante**, sem 
 
 ### Diagrama de Caso de Uso – Usuário Autenticado
 
-![Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding](./imagns/CU-2.png)
-
-_Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding_
+<p align="center">
+  <img src="imagens/Diagrama de caso de uso - 2.png" 
+   alt="Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding" />
+  <br/>
+  <em>Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding</em>
+</p>
 
 A Figura 2 ilustra as funcionalidades acessíveis ao ator **Usuário Autenticado**:
 
@@ -89,9 +95,12 @@ A Figura 2 ilustra as funcionalidades acessíveis ao ator **Usuário Autenticado
 
 ### Diagrama de Caso de Uso – Apoio a Campanhas
 
-![Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding](./images/CU-3.png)
-
-_Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding_
+<p align="center">
+  <img src="imagens/Diagrama de caso de uso - 4.png" 
+   alt="Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding" />
+  <br/>
+  <em>Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding</em>
+</p>
 
 A Figura 3 detalha o fluxo de **Apoio a Campanhas**, envolvendo dois atores (**Usuário Autenticado** e **Provedor de Pagamento**):
 
