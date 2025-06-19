@@ -87,13 +87,12 @@ Os modelos C4[2] (Context, Containers, Components, Code) oferecem uma estrutura 
 ---
 
 ### Contexto (Context) – Nível 1  
-
+>
 <p align="center">
-  <img src="./images/C4-1.png" alt="Modelo C4 - Contexto" />
+  <img src="./imagens/C4-1.png" alt="Modelo C4 - Contexto" />
   <br/>
   <em>Figura 1: Diagrama de Contexto da Plataforma de Crowdfunding Simplificada</em>
 </p>
-
 
 A **Figura 5** apresenta o diagrama de contexto da **Plataforma de Crowdfunding Simplificada**, destacando o ator principal e os sistemas externos que interagem com a plataforma.  
 Os elementos identificados são:
@@ -105,8 +104,12 @@ Os elementos identificados são:
 - **Serviço de Email** («external_system»): serviço externo responsável pelo envio de emails de confirmação de cadastro e de doações.  
 
 ### Contêineres (Containers) – Nível 2  
-![C4-2](https://github.com/user-attachments/assets/8aa9e877-2025-4d85-b1df-04ec949c900e)
-**Figura 6: Modelo C4 (Contêineres)** 
+>
+<p align="center">
+  <img src="./imagens/C4-2.png" alt="Modelo C4 - Contêineres" />
+  <br/>
+  <em>Figura 2: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em>
+</p>
 
 A **Figura 6** detalha a arquitetura em contêineres da plataforma, mostrando os componentes de infraestrutura e suas interações.  
 Os contêineres destacados são:
@@ -124,9 +127,13 @@ Os contêineres destacados são:
 
 ---
 
-### Componentes (Components) – Nível 3  
-![C4-3](https://github.com/user-attachments/assets/57172174-5c4e-4464-b3cd-7ed696da5b2f)
-**Figura 7: Modelo C4 (Componentes)**  
+### Componentes (Components) – Nível 3
+>  
+<p align="center">
+  <img src="./imagens/C4-3.png" alt="Modelo C4 - Componentes" />
+  <br/>
+  <em>Figura 3: Diagrama de Componentes do API Backend</em>
+</p>
 
 A **Figura 7** apresenta o diagrama de componentes dentro do contêiner **API Backend**, detalhando cada módulo e suas responsabilidades.  
 Os componentes descritos são:
