@@ -87,9 +87,10 @@ Os modelos C4[2] (Context, Containers, Components, Code) oferecem uma estrutura 
 ---
 
 ### Contexto (Context) – Nível 1  
->
+
 <p align="center">
-  <img src="![C4-1](https://github.com/user-attachments/assets/8640d9ff-fd63-47b8-bbbd-6574d4762206)" alt="Modelo C4 - Contexto" />
+  <img src="
+./CatolicaSC-Portfolio/imagens/C4-1.png" alt="Modelo C4 - Contexto" />
   <br/>
   <em>Figura 1: Diagrama de Contexto da Plataforma de Crowdfunding Simplificada</em>
 </p>
