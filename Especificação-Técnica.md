@@ -52,6 +52,58 @@ A seção de Requisitos de Software apresenta os componentes funcionais e não f
 
 ### 2.1.2. Representação dos Requisitos
 
+Nesta seção, é abordada a representação dos Requisitos Funcionais (RFs) por meio de Diagramas de Casos de Uso (UML) para o **Sistema Crowdfunding**. Os diagramas apresentam as interações entre os atores (Visitante, Usuário Autenticado e Provedor de Pagamento) e as principais funcionalidades do sistema, organizadas em três cenários: acesso público, operações de usuário autenticado e apoio a campanhas.
+
+---
+
+### Diagrama de Caso de Uso – Acesso Público
+
+![Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding](./imagns/CU-1.png)
+
+_Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding_
+
+A Figura 1 apresenta as funcionalidades disponíveis ao ator **Visitante**, sem necessidade de autenticação:
+
+- **Cadastro de usuários e autenticação**: permite ao visitante registrar-se no sistema e realizar login.  
+- **Listagem de campanhas**: exibe todas as campanhas disponíveis na plataforma.  
+- **Visualização de campanha**: apresenta detalhes (descrição, meta, progresso e recompensas) de uma campanha selecionada.
+
+---
+
+### Diagrama de Caso de Uso – Usuário Autenticado
+
+![Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding](./imagns/CU-2.png)
+
+_Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding_
+
+A Figura 2 ilustra as funcionalidades acessíveis ao ator **Usuário Autenticado**:
+
+- **Autenticação e Gerenciamento**: validação de credenciais e gerenciamento do perfil do usuário.  
+- **Dashboard do usuário**: painel personalizado mostrando campanhas criadas e apoio recebido.  
+- **Criação de projetos/campanhas**: permite ao usuário criar novas campanhas para captação de recursos.  
+  - _Inclui:_ **Editar/Excluir Campanhas**: manutenção das próprias campanhas já criadas.  
+- **Visualização de campanha**: consulta detalhada de qualquer campanha (própria ou de outros usuários).  
+- **Sistema de Comentários**: possibilita adicionar e visualizar comentários em campanhas.
+
+---
+
+### Diagrama de Caso de Uso – Apoio a Campanhas
+
+![Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding](./images/CU-3.png)
+
+_Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding_
+
+A Figura 3 detalha o fluxo de **Apoio a Campanhas**, envolvendo dois atores (**Usuário Autenticado** e **Provedor de Pagamento**):
+
+- **Apoio a campanhas**: o usuário seleciona uma campanha e efetua sua contribuição financeira.  
+  - _Inclui:_ **Geração de QR Code para pagamento**: integração com o provedor de pagamento externo para gerar o QR code que o usuário utilizará na sua aplicação bancária.  
+- **Geração de QR Code para pagamento**: o provedor recebe a solicitação e devolve o QR code com os dados de valor e referência da doação.
+
+---
+
+Com esses três diagramas, temos uma visão completa dos Requisitos Funcionais do **Sistema Crowdfunding**, desde o acesso público até as operações mais específicas de criação e apoio a campanhas.
+
+
 # 2.2. Considerações de Design
 >
 Nesta seção, são exploradas as considerações técnicas e práticas que guiarão o desenvolvimento da aplicação web de crowdfunding simplificado. Serão abordados aspectos relacionados à arquitetura de software monolítica, usabilidade, experiência do usuário e design visual intuitivo e responsivo. O banco de dados será implementado utilizando PostgreSQL, com armazenamento persistente, e a aplicação contará com integração ao sistema de pagamento Mercado Pago para realizar transações seguras via QR Codes.
@@ -91,7 +143,7 @@ Os modelos C4[2] (Context, Containers, Components, Code) oferecem uma estrutura 
 <p align="center">
   <img src="/imagens/C4-1.png" alt="Modelo C4 - Contexto" />
   <br/>
-  <em>Figura 1: Diagrama de Contexto da Plataforma de Crowdfunding Simplificada</em>
+  <em>Figura 5: Diagrama de Contexto da Plataforma de Crowdfunding Simplificada</em>
 </p>
 
 A **Figura 5** apresenta o diagrama de contexto da **Plataforma de Crowdfunding Simplificada**, destacando o ator principal e os sistemas externos que interagem com a plataforma.  
@@ -108,7 +160,7 @@ Os elementos identificados são:
 <p align="center">
   <img src="./imagens/C4-2.png" alt="Modelo C4 - Contêineres" />
   <br/>
-  <em>Figura 2: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em>
+  <em>Figura 6: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em>
 </p>
 
 A **Figura 6** detalha a arquitetura em contêineres da plataforma, mostrando os componentes de infraestrutura e suas interações.  
@@ -132,7 +184,7 @@ Os contêineres destacados são:
 <p align="center">
   <img src="./imagens/C4-3.png" alt="Modelo C4 - Componentes" />
   <br/>
-  <em>Figura 3: Diagrama de Componentes do API Backend</em>
+  <em>Figura 7: Diagrama de Componentes do API Backend</em>
 </p>
 
 A **Figura 7** apresenta o diagrama de componentes dentro do contêiner **API Backend**, detalhando cada módulo e suas responsabilidades.  
