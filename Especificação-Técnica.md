@@ -221,7 +221,13 @@ Os componentes descritos são:
 
 ## 2.2.4. Modelagem Banco de Dados
 >
-Nesta seção,está o diagrama entidade-relacionamento que reflete a estrutura principal do nosso sistema de crowdfunding simplificado. Cada tabela foi projetada para garantir integridade referencial, rastreabilidade e facilidade de consulta:
+Nesta seção, está o diagrama entidade-relacionamento que reflete a estrutura principal do nosso sistema de crowdfunding simplificado. Cada tabela foi projetada para garantir integridade referencial, rastreabilidade e facilidade de consulta:
+
+<p align="center">
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/conteineres.png?raw=true" 
+   alt="Figura 8: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
+</p>
+<p align="center"><em>Figura 8: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em></p>
 
 - **users**: armazena informações dos usuários cadastrados, incluindo nome completo, e-mail e senha criptografada, além dos timestamps de criação e atualização.
 - **categories**: lista as categorias pré-definidas (Artes, Tecnologia, Inovação etc.) para classificar cada campanha.
@@ -234,12 +240,6 @@ Os relacionamentos estão definidos da seguinte forma:
 - Cada **campaign** pertence a uma **category**.
 - Usuários podem fazer várias **contributions** em diferentes **campaigns**.
 - Usuários podem adicionar múltiplos **comments** em campanhas, registrando interações e feedback.
-
-<p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/conteineres.png?raw=true" 
-   alt="Figura 6: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
-</p>
-<p align="center"><em>Figura 6: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em></p>
 
 # 2.3. Stack Tecnológica
 
