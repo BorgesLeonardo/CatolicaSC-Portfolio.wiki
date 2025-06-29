@@ -75,7 +75,7 @@ A Figura 1 apresenta as funcionalidades disponíveis ao ator **Visitante**, sem 
 ### Diagrama de Caso de Uso – Usuário Autenticado
 
 <p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/usuarioautenticadov3.png?raw=true"
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/usuarioautenticadov3.drawio.png?raw=true"
    alt="Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding" width="600">
 </p>
 <p align="center"><em>Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding</em></p>
