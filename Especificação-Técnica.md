@@ -266,3 +266,72 @@ Os componentes descritos são:
 **Autenticação Segura:** Utilizar métodos de autenticação para garantir que o usuário tenha acesso seguro à sua conta. Isso inclui a verificação de sua identidade protegida por técnicas de autenticação. É utilizada a integração com a tecnologia JWT (JSON Web Token) e criptografia de senhas com Bcrypt para garantir a autenticação segura dos usuários.
 
 **Pagamento Seguro:** Utilizar métodos de verificação para garantir que o usuário tenha acesso seguro à área de apoio financeiro aos projetos. Isso inclui a geração de QR Codes únicos vinculados à conta autenticada do usuário. É utilizada a integração com a tecnologia Mercado Pago para garantir um método de pagamento seguro e confiável.
+
+## 2.5 Testes
+
+Esta seção define o plano de testes para garantir que todos os requisitos funcionais e não-funcionais sejam atendidos, bem como para validar a estabilidade, usabilidade e segurança da aplicação.
+
+### 2.5.1 Estratégia de Testes
+
+- **Nível de testes**  
+  - **Unitário**: validar funções e métodos isoladamente.  
+  - **Integração**: verificar a comunicação entre Backend (API) e Banco de Dados; entre Backend e serviço de pagamento; entre Frontend e Backend.  
+  - **Sistema**: testar o fluxo completo da aplicação em ambiente de homologação.  
+  - **Aceitação**: testes orientados a requisitos (RF01–RF11) com cenários reais de uso.  
+  - **End-to-End (E2E)**: simular jornadas de usuário no browser, validando UI, geração de QR Code e confirmação de doação.
+
+- **Abordagem**  
+  - Test Driven Development (TDD) para camadas críticas do Backend.  
+  - Behavior Driven Development (BDD) para fluxos de negócio principais.  
+  - Automação sempre que possível; testes manuais apenas para cenários de UI complexos.
+
+### 2.5.2 Ferramentas
+
+| Tipo                   | Ferramenta               | Descrição                                        |
+|------------------------|--------------------------|--------------------------------------------------|
+| Unitário (JS/TS)       | Jest + Supertest         | Cobertura de funções, validação de endpoints API |
+| Integração             | Jest + Supertest         | Testes de rotas, middleware e acesso a banco     |
+| E2E                    | Cypress                  | Automação de fluxos no frontend                  |
+| Cobertura              | SonarCube                | Relatórios de qualidade e cobertura de código    |
+| Relatórios de defeitos | GitHub Issues + Allure   | Gestão de bugs e dashboards de resultados        |
+
+### 2.5.3 Ambiente de Testes
+
+- **Staging**: container Docker com Node.js 18, Quasar CLI, PostgreSQL 14.  
+- **Dados**: base de dados limpa com scripts de seed contendo:  
+  - 5 usuários válidos  
+  - 3 campanhas ativas  
+  - 10 registros de apoio (doações)  
+- **Configurações**: variáveis de ambiente iguais à produção, exceto API Keys de pagamento (modo sandbox).
+
+### 2.5.4 Casos de Teste Principais
+
+| ID    | Descrição                              | Pré-condição                         | Passos Principais                                                                                              | Resultado Esperado                                          | Critério de Aceitação            |
+|-------|----------------------------------------|--------------------------------------|----------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|----------------------------------|
+| TC01  | Cadastro de usuário válido             | Ninguém logado                       | 1. Acessar `/signup`<br>2. Preencher nome, e-mail e senha válidos<br>3. Enviar formulário                       | Retorno 201, `users.created=true` e e-mail de confirmação enviado | ✔ Email de confirmação enviado    |
+| TC02  | Cadastro com e-mail inválido           | Ninguém logado                       | 1. Acessar `/signup`<br>2. Preencher e-mail `teste@x`<br>3. Enviar                                               | Retorno 400, mensagem “E-mail inválido”                    | ✔ Validação de formato de e-mail |
+| TC03  | Login com credenciais corretas         | Usuário pré-cadastrado               | 1. Acessar `/login`<br>2. Informar e-mail e senha corretos<br>3. Enviar                                         | Retorno 200, token JWT no corpo                             | ✔ Token válido gerado             |
+| TC04  | Criação de campanha                    | Usuário autenticado                  | 1. POST em `/campaigns` com título, descrição, meta, prazo e imagem<br>2. Verificar retorno                     | Retorno 201, `campaign.id` definido e status “active”       | ✔ Dados salvos no BD              |
+| TC05  | Apoio a campanha via QR Code (fluxo)   | Usuário autenticado e campanha ativa | 1. Acessar detalhes da campanha<br>2. Clicar em “Apoiar”<br>3. Simular pagamento no sandbox                     | QR Code gerado, doação registrada em `donations`            | ✔ Registro no banco               |
+| TC06  | Edição de campanha por autor           | Usuário criou campanha               | 1. Autenticar como autor<br>2. PATCH em `/campaigns/:id` alterando título                                       | Retorno 200, campo `title` atualizado                       | ✔ Atualização refletida no BD     |
+| TC07  | Comentário em campanha                 | Usuário autenticado                  | 1. POST em `/campaigns/:id/comments` com texto válido                                                          | Retorno 201, `comment.id` definido e conteúdo persistido     | ✔ Comentário exibido na UI        |
+| TC08  | Listagem de todas campanhas ativas     | Diversas campanhas criadas           | 1. GET em `/campaigns`                                                                                          | Retorno 200, lista com todas as campanhas ativas            | ✔ Array não vazio                 |
+
+### 2.5.5 Critérios de Entrada e Saída
+
+- **Entrada**  
+  - Todo o código está mergido em `develop` e build passa em CI.  
+  - Cobertura mínima de 80% no SonarCube.
+
+- **Saída**  
+  - Nenhum bug crítico ou major aberto.  
+  - Relatório de cobertura e de defeitos gerado e aprovado pelo time.
+
+### 2.5.6 Métricas e Relatórios
+
+- **Cobertura de código**: objetivo ≥ 80% no SonarCube.  
+- **Taxa de sucesso de testes E2E**: ≥ 90% em fluxo principal.  
+- **Defeitos por severidade**:  
+  - *Critical*: 0 abertos no momento de release.  
+  - *Major*: ≤ 2 bloqueadores.  
+  - *Minor*: ≤ 5 pendentes.  
