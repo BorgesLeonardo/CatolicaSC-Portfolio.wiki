@@ -85,7 +85,7 @@ A Figura 2 ilustra as funcionalidades acessíveis ao ator **Usuário Autenticado
 - **Autenticação e Gerenciamento**: validação de credenciais e gerenciamento do perfil do usuário.  
 - **Dashboard do usuário**: painel personalizado mostrando campanhas criadas e apoio recebido.  
 - **Criação de projetos/campanhas**: permite ao usuário criar novas campanhas para captação de recursos.  
-  - _Inclui:_ **Editar/Excluir Campanhas**: manutenção das próprias campanhas já criadas.  
+- **Editar/Excluir Campanhas**: manutenção das próprias campanhas já criadas.  
 - **Visualização de campanha**: consulta detalhada de qualquer campanha (própria ou de outros usuários).  
 - **Sistema de Comentários**: possibilita adicionar e visualizar comentários em campanhas.
 
