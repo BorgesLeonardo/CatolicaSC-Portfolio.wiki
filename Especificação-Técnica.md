@@ -224,7 +224,7 @@ Os componentes descritos são:
 Nesta seção, está o diagrama entidade-relacionamento que reflete a estrutura principal do nosso sistema de crowdfunding simplificado. Cada tabela foi projetada para garantir integridade referencial, rastreabilidade e facilidade de consulta:
 
 <p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/conteineres.png?raw=true" 
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/diagramabancodados.png?raw=true" 
    alt="Figura 8: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
 </p>
 <p align="center"><em>Figura 8: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em></p>
