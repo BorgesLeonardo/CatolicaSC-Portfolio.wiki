@@ -194,33 +194,116 @@ Os contêineres destacados são:
 
 ### Componentes (Components) – Nível 3
 
+
+**API Backend**
+
 <p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/componentes.png?raw=true" 
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/backendC4.png?raw=true" 
    alt="Figura 7: Diagrama de Componentes do API Backend" width="600">
 </p>
 <p align="center"><em>Figura 7: Diagrama de Componentes do API Backend</em></p>
 
-A **Figura 7** apresenta o diagrama de componentes dentro do contêiner **API Backend**, detalhando cada módulo e suas responsabilidades.  
-Os componentes descritos são:
+O container **API Backend** é composto pelos seguintes componentes:
 
-- **ControllerUsuario** («Express Controller»): gerencia rotas de login e cadastro de usuários.  
-- **AuthMiddleware** («Express Middleware»): valida tokens JWT em todas as requisições protegidas.  
-- **AuthService** («Service»): lógica de geração e validação de tokens JWT.  
-- **UserModel** («ORM Model»): define o esquema de persistência de usuários.  
+- **ControllerUsuario [Express Controller]**  
+  - Gerencia login, cadastro e perfil de usuários.  
+  - Invoca **AuthService** para geração/validação de JWT.  
+  - Interage com **UserModel** para persistência de dados.
 
-- **ControllerProjeto** («Express Controller»): gerencia rotas CRUD de projetos.  
-- **ProjectService** («Service»): regras de negócio de projetos.  
-- **ProjectModel** («ORM Model»): define o esquema de persistência de projetos.  
+- **AuthMiddleware [Express Middleware]**  
+  - Valida o JWT em rotas protegidas, garantindo que apenas usuários autenticados acessem recursos restritos.
 
-- **ControllerDoacao** («Express Controller»): gerencia operações de doação, incluindo solicitação de QR Code e confirmação de pagamento.  
-- **DonationService** («Service»): regras de negócio de doações.  
-- **QRCodeService** («Service»): responsável pela geração de QR Codes para pagamentos.  
-- **DonationModel** («ORM Model»): define o esquema de persistência de doações.  
+- **ControllerProjeto [Express Controller]**  
+  - Exponibiliza operações CRUD para campanhas.  
+  - Aplica regras de negócio definidas em **ProjectService**.
 
-**Interações principais:**  
-- Os **Controllers** recebem requisições REST e chamam os **Services** correspondentes.  
-- Os **Services** realizam operações CRUD nos **Models** ou acionam o **QRCodeService**.  
-- O **AuthMiddleware** intercepta requisições protegidas e delega a validação ao **AuthService**.  
+- **ControllerDoacao [Express Controller]**  
+  - Gerencia o fluxo de doação e confirmação de pagamento.  
+  - Solicita geração de QR Code via **QRCodeService** e aplica regras de **DonationService**.
+
+- **AuthService [Service]**  
+  - Responsável pela geração e validação de tokens JWT.
+
+- **UserModel [ORM Model]**  
+  - Define o esquema de persistência de usuários no banco de dados.
+
+- **ProjectService [Service]**  
+  - Contém as regras de negócio para criação, leitura, atualização e exclusão de campanhas.
+
+- **ProjectModel [ORM Model]**  
+  - Define o esquema de persistência de campanhas.
+
+- **DonationService [Service]**  
+  - Contém as regras de negócio para processamento de doações.
+
+- **DonationModel [ORM Model]**  
+  - Define o esquema de persistência de doações.
+
+- **QRCodeService [Service]**  
+  - Geração de QR Codes para transações de doação.
+
+---
+
+**Frontend Web**
+
+<p align="center">
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/frontendC4.png?raw=true" 
+   alt="Figura 8: Diagrama de Componentes do API Backend" width="600">
+</p>
+
+<p align="center"><em>Figura 8: Diagrama de Componentes do Frontend Web </em></p>
+ 
+O container **Frontend Web** inclui os seguintes componentes:
+
+- **LoginView [Vue Component]**  
+  - Formulário de login e obtenção de token JWT (POST /auth/login).
+
+- **DashboardView [Vue Component]**  
+  - Painel do usuário com resumo de campanhas e doações (GET /users/{id}/dashboard).
+
+- **CampaignListView [Vue Component]**  
+  - Lista de campanhas ativas (GET /campaigns).
+
+- **CampaignDetailView [Vue Component]**  
+  - Detalhes de campanha e botão de apoio (GET /campaigns/{id}).
+
+- **CreateCampaignForm [Vue Component]**  
+  - Formulário de criação/edição de campanhas (POST/PUT /campaigns).
+
+- **DonateForm [Vue Component]**  
+  - Formulário de doação com geração de QR Code (POST /donations).
+
+- **CommentSection [Vue Component]**  
+  - Área de comentários vinculada a cada campanha (POST/GET /campaigns/{id}/comments).
+
+- **ApiClient [Service]**  
+  - Encapsula todas as chamadas REST ao API Backend.
+
+---
+
+**Data Warehouse**
+<p align="center">
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/warehouse.png?raw=true" 
+   alt="Figura 9: Diagrama de Componentes do API Backend" width="600">
+</p>
+<p align="center"><em>Figura 9: Diagrama de Componentes do Data Warehouse</em></p>
+
+O container **Data Warehouse** é composto pelos seguintes componentes:
+
+- **ETLJob [Batch Job]**  
+  - Extrai dados do banco de produção e carrega as dimensões e fatos no DW.
+
+- **DimUsers [Dimension Table]**  
+  - Armazena atributos de usuários para análise histórica.
+
+- **DimCampaigns [Dimension Table]**  
+  - Armazena atributos de campanhas para análise histórica.
+
+- **FactDonations [Fact Table]**  
+  - Registra fatos de doações para relatórios e métricas.
+
+- **ReportingService [Service]**  
+  - API analítica que consulta dimensões e fatos e gera dashboards.
 
 ## 2.2.4. Modelagem Banco de Dados
 >
