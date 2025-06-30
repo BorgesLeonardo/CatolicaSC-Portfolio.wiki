@@ -332,7 +332,7 @@ Os relacionamentos estão definidos da seguinte forma:
 Nesta seção apresentamos o esquema estrela do Data Warehouse, projetado para oferecer alta performance analítica e manter a integridade referencial das informações.
 
 <p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/diagramabancodados.png?raw=true" 
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/diagramaWareHouse.png?raw=true" 
    alt="Figura 9: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
 </p>
 <p align="center"><em>Figura 9: Diagrama Estrela do Data Warehouse</em></p>
