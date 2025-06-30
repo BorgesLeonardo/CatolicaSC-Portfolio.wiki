@@ -159,11 +159,12 @@ Os modelos C4[2] (Context, Containers, Components, Code) oferecem uma estrutura 
 A **Figura 5** apresenta o diagrama de contexto da **Plataforma de Crowdfunding Simplificada**, destacando o ator principal e os sistemas externos que interagem com a plataforma.  
 Os elementos identificados são:
 
-- **Usuário** («person»): ator externo que acessa a plataforma via navegador para criar projetos e realizar doações.  
-- **Plataforma de Crowdfunding Simplificada** («system»): núcleo do sistema, responsável por permitir a criação de projetos e o recebimento de contribuições financeiras via QR Code.  
-- **PostgreSQL** («external_system»): banco de dados relacional onde são armazenadas as informações de usuários, projetos e doações.  
-- **Gateway de Pagamento** («external_system»): serviço externo que gera QR Codes e processa pagamentos.  
-- **Serviço de Email** («external_system»): serviço externo responsável pelo envio de emails de confirmação de cadastro e de doações.  
+- **Usuário** («person»): acessa via navegador para criar projetos e realizar doações.  
+- **Plataforma de Crowdfunding Simplificada** («system»): permite criação de projetos, gerenciamento de doações e geração de QR Codes.  
+- **PostgreSQL** («external_system»): banco relacional que armazena usuários, projetos e doações.  
+- **Gateway de Pagamento** («external_system»): serviço externo para geração de QR Codes e processamento de transações.  
+- **Serviço de Email** («external_system»): serviço externo de envio de confirmações de cadastro e pagamento.  
+- **Data Warehouse** («external_system»): armazena dados históricos em esquema estrela para análises de BI.   
 
 ### Contêineres (Containers) – Nível 2  
 
@@ -176,16 +177,18 @@ Os elementos identificados são:
 A **Figura 6** detalha a arquitetura em contêineres da plataforma, mostrando os componentes de infraestrutura e suas interações.  
 Os contêineres destacados são:
 
-- **Frontend Web** («container»): implementado em Vue.js + Quasar, fornece a interface responsiva onde o usuário cria projetos, visualiza detalhes e inicia doações.  
-- **API Backend** («container»): desenvolvido em Node.js + Express, gerencia a lógica de negócio, expõe endpoints REST e orquestra chamadas aos demais contêineres.  
-- **PostgreSQL** («container»): banco de dados relacional interno que armazena usuários, projetos e doações.  
-- **Gateway de Pagamento** («external_container»): serviço externo usado pelo backend para gerar QR Codes e processar transações.  
-- **Serviço de Email** («external_container»): serviço SMTP/REST usado para enviar confirmações de cadastro e doação.  
-
-**Fluxo de interação:**  
-1. O **Usuário** acessa o **Frontend Web** e dispara requisições REST para todas as operações.  
-2. O **Frontend Web** envia chamadas ao **API Backend**.  
-3. O **API Backend** realiza CRUD no **PostgreSQL**, solicita geração de QR Code ao **Gateway de Pagamento** e envia confirmações via **Serviço de Email**.  
+- **Frontend Web** («container»): Vue.js + Quasar; interface responsiva para criação/visualização de projetos e início de doações.  
+- **Serviço de ETL** («container»): Node.js; processos agendados de extração, transformação e carga de dados do PostgreSQL para o Data Warehouse.  
+- **Serviço de Doações** («container»): Node.js + Express; CRUD de doações, geração de QR Codes e confirmação de pagamento.  
+- **Serviço de Autenticação** («container»): Node.js + Express; gerencia cadastro, login e tokens JWT.  
+- **Serviço de Projetos** («container»): Node.js + Express; CRUD de projetos e consulta de detalhes.  
+- **Adaptador de Email** («container»): Node.js; envia emails de confirmação via SMTP/REST.  
+- **Adaptador de Pagamento** («container»): Node.js; integra com o Gateway de Pagamento para geração e validação de QR Codes.  
+- **PostgreSQL** («container»): banco relacional interno que armazena usuários, projetos e doações.  
+- **Data Warehouse** («container»): PostgreSQL/OLAP; armazena dados históricos em esquema estrela para relatórios e dashboards de BI.  
+- **Gateway de Pagamento** («external_container»): serviço externo de geração de QR Codes e processamento de transações.  
+- **Serviço de Email** («external_container»): serviço externo de envio de notificações e confirmações por email.  
+- **Analista de BI** («person»): consome relatórios e dashboards gerados a partir do Data Warehouse.  
 
 ---
 
