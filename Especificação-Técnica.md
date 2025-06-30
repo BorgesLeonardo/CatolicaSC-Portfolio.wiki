@@ -327,6 +327,30 @@ Os relacionamentos estão definidos da seguinte forma:
 - Usuários podem fazer várias **contributions** em diferentes **campaigns**.
 - Usuários podem adicionar múltiplos **comments** em campanhas, registrando interações e feedback.
 
+## 2.2.4.1 Modelagem do Banco de Dados (Schema Estrela)
+
+Nesta seção apresentamos o esquema estrela do Data Warehouse, projetado para oferecer alta performance analítica e manter a integridade referencial das informações.
+
+<p align="center">
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/diagramabancodados.png?raw=true" 
+   alt="Figura 9: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
+</p>
+<p align="center"><em>Figura 9: Diagrama Estrela do Data Warehouse</em></p>
+
+No centro do modelo está a tabela de fatos **fact_contributions**, que armazena cada contribuição financeira feita pelos usuários. Ela referencia as dimensões temporais, de usuário, de campanha e de categoria, além de registrar meios e status de pagamento e o valor de cada aporte.
+
+Ao redor da tabela de fatos, temos quatro dimensões:
+
+- **dimension_date**: oferece diferentes níveis de granularidade temporal (dia, mês, trimestre, ano, semana e dia da semana), permitindo análises de linhas do tempo e tendências.
+
+- **dimension_user**: contém informações sobre os usuários cadastrados (identificador, nome, e-mail e data de registro), habilitando cortes analíticos por perfil de contribuinte.
+
+- **dimension_category**: lista todas as categorias de campanhas (por exemplo “Tecnologia”, “Artes”, “Inovação”), facilitando a segmentação por tema.
+
+- **dimension_campaign**: reúne metadados de cada projeto (identificador, criador, categoria, título, descrição, meta financeira, datas de início e fim e link de imagem), possibilitando análise de desempenho por campanha.
+
+Esse modelo estrela garante que consultas a grandes volumes de dados — como total de contribuições por período, participação de usuários por categoria ou evolução de metas financeiras — sejam executadas com eficiência e clareza.  
+
 # 2.3. Stack Tecnológica
 
 ## 2.3.1. Linguagens de Programação
