@@ -327,7 +327,7 @@ Os relacionamentos estão definidos da seguinte forma:
 - Usuários podem fazer várias **contributions** em diferentes **campaigns**.
 - Usuários podem adicionar múltiplos **comments** em campanhas, registrando interações e feedback.
 
-## 2.2.4.1 Modelagem do Banco de Dados (Schema Estrela)
+## 2.2.5. Modelagem do Banco de Dados (Schema Estrela)
 
 Nesta seção apresentamos o esquema estrela do Data Warehouse, projetado para oferecer alta performance analítica e manter a integridade referencial das informações.
 
