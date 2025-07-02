@@ -311,9 +311,9 @@ Nesta seção, está o diagrama entidade-relacionamento que reflete a estrutura 
 
 <p align="center">
   <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/diagramabancodados.png?raw=true" 
-   alt="Figura 8: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
+   alt="Figura 10: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
 </p>
-<p align="center"><em>Figura 8: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em></p>
+<p align="center"><em>Figura 10: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em></p>
 
 - **users**: armazena informações dos usuários cadastrados, incluindo nome completo, e-mail e senha criptografada, além dos timestamps de criação e atualização.
 - **categories**: lista as categorias pré-definidas (Artes, Tecnologia, Inovação etc.) para classificar cada campanha.
@@ -333,9 +333,9 @@ Nesta seção apresentamos o esquema estrela do Data Warehouse, projetado para o
 
 <p align="center">
   <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/diagramaWareHouse.png?raw=true" 
-   alt="Figura 9: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
+   alt="Figura 11: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
 </p>
-<p align="center"><em>Figura 9: Diagrama Estrela do Data Warehouse</em></p>
+<p align="center"><em>Figura 11: Diagrama Estrela do Data Warehouse</em></p>
 
 No centro do modelo está a tabela de fatos **fact_contributions**, que armazena cada contribuição financeira feita pelos usuários. Ela referencia as dimensões temporais, de usuário, de campanha e de categoria, além de registrar meios e status de pagamento e o valor de cada aporte.
 
