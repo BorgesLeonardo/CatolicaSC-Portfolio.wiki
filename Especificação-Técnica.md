@@ -212,7 +212,7 @@ A **Figura 6** detalha a arquitetura em contêineres da plataforma, mostrando os
 Os contêineres destacados são:
 
 - **Frontend Web** («container»): Vue.js + Quasar; interface responsiva para criação/visualização de projetos e início de doações.   
-- ** API Backend** («container»): Node.js + Express + Prisma; monolito que expõe API REST (HTTPS/JSON), gerencia autenticação via JWT, implementa regras de negócio e faz a persistência de usuários, campanhas e doações.
+- **API Backend** («container»): Node.js + Express + Prisma; monolito que expõe API REST (HTTPS/JSON), gerencia autenticação via JWT, implementa regras de negócio e faz a persistência de usuários, campanhas e doações.
 - **PostgreSQL** («container»): banco relacional interno que armazena usuários, projetos e doações.  
 - **Gateway de Pagamento** («external_container»): serviço externo de geração de QR Codes e processamento de transações.  
 - **Serviço de Email** («external_container»): serviço externo de envio de notificações e confirmações por email.  
