@@ -117,16 +117,28 @@ Com esse conjunto de casos de uso, a Figura 2 demonstra que, após autenticado, 
 ### Diagrama de Caso de Uso – Apoio a Campanhas
 
 <p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/apoioecampanhas.png?raw=true" 
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/apoiocampanha.png?raw=true" 
    alt="Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding" width="600">
 </p>
-<p align="center"><em>Figura 3: Caso de Uso para Apoio a Campanhas no Sistema Crowdfunding</em></p>
+<p align="center"><em>Figura 3: Caso de Uso para Apoio à Campanhas e Pagamento na Plataforma Crowdfunding</em></p>
 
-A Figura 3 detalha o fluxo de **Apoio a Campanhas**, envolvendo dois atores (**Usuário Autenticado** e **Provedor de Pagamento**):
+Na **Figura 3** é apresentado o fluxo completo que ocorre quando um **Usuário Autenticado** decide contribuir financeiramente para uma campanha publicada na **Plataforma de Crowdfunding**. O processo envolve tanto a gravação da intenção de apoio quanto a geração de um QR Code dinâmico via **Mercado Pago**, serviço externo que atua como gateway de pagamento.
 
-- **Apoio a campanhas**: o usuário seleciona uma campanha e efetua sua contribuição financeira.  
-  - _Inclui:_ **Geração de QR Code para pagamento**: integração com o provedor de pagamento externo para gerar o QR code que o usuário utilizará na sua aplicação bancária.  
-- **Geração de QR Code para pagamento**: o provedor recebe a solicitação e devolve o QR code com os dados de valor e referência da doação.
+* **Apoiar campanha:** Caso de uso principal. Recebe o valor que o usuário deseja contribuir, válida disponibilidade da campanha (prazo e status) e inicia as operações complementares de registro da transação e geração do meio de pagamento.
+* **Registrar apoio:** Incluído em Apoiar campanha. Persiste a contribuição no banco de dados, vinculando usuário, campanha, valor e status (“pendente”, “pago”, “cancelado”). Atualiza o total arrecadado da campanha após confirmação.
+* **Gerar QR Code:** Incluído em Apoiar campanha. Encapsula a integração com o **Mercado Pago**: envia requisição (Solicitar QR Code) contendo valor, descrição e identificadores internos; recebe a resposta (Devolver QR Code) e retorna o código ao usuário para que conclua o pagamento.
+
+**Relações entre casos de uso**
+
+* **«include» apoiar campanha → Registrar apoio:** o registro da doação é obrigatório para que o sistema acompanhe o progresso financeiro de cada campanha.
+* **«include» apoiar campanha → Gerar QR Code:** a contribuição somente pode ser paga após a geração de um meio de pagamento válido.
+* **Comunicação externa Gerar QR Code ↔ Mercado Pago:** a plataforma consome a API do provedor de pagamento para criar um QR Code e, posteriormente, receber notificações de status da transação.
+
+**Visão geral**
+
+O diagrama demonstra como a plataforma orquestra internamente a experiência de doação, garantindo rastreabilidade dos apoios e transparência nos valores arrecadados, enquanto delega o tratamento financeiro a um serviço especializado (Mercado Pago). Esse desenho atende de forma integrada aos requisitos funcionais RF07, RF08 e RF10, assegurando uma operação segura e auditável para criadores de campanhas e apoiadores.
+Com esses três diagramas, temos uma visão completa dos Requisitos Funcionais do **Sistema Crowdfunding**, desde o acesso público até as operações mais específicas de criação e apoio a campanhas.
+
 
 ---
 
