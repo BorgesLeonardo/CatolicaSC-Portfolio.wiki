@@ -64,11 +64,17 @@ Nesta seção, é abordada a representação dos Requisitos Funcionais (RFs) por
 </p>
 <p align="center"><em>Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding</em></p>
 
-A Figura 1 apresenta as funcionalidades disponíveis ao ator **Visitante**, sem necessidade de autenticação:
+Na **Figura 1** é apresentado o conjunto mínimo de funcionalidades disponíveis a qualquer usuário anônimo (Visitante) que acessa a Plataforma de Crowdfunding sem efetuar login. O foco está na descoberta de campanhas e no primeiro contato do usuário com o sistema, oferecendo caminhos para registro e autenticação.
 
-- **Cadastro de usuários e autenticação**: permite ao visitante registrar-se no sistema e realizar login.  
-- **Listagem de campanhas**: exibe todas as campanhas disponíveis na plataforma.  
-- **Visualização de campanha**: apresenta detalhes (descrição, meta, progresso e recompensas) de uma campanha selecionada.
+* **Cadastrar usuário:** Exibe formulário de registro, validando nome, e-mail e senha; conclui com a criação de conta e envio de e-mail de confirmação.
+* **Autenticar Usuário:** Permite login via e-mail e senha, gerando token JWT para sessões subsequentes.
+* **Listar Campanhas:** Apresenta catálogo público de campanhas ativas com filtros de busca (categoria, meta, data). É o ponto de partida para a navegação de conteúdo.
+* **Visualizar Campanha:** Mostra página detalhada da campanha selecionada (descrição, meta, valor arrecadado, criador). Está ligada à listagem por relação «include».
+
+**Relações entre casos de uso**
+
+* **«include» listar campanhas → Visualizar campanha:** o detalhamento de uma campanha só pode ser alcançado após a sua seleção na listagem pública.
+* **Extensão futura:** Após Cadastrar usuário ou **Autenticar usuário**, o ator deixa de ser “Visitante” e passa a interagir como Usuário Autenticado, liberando os casos de uso retratados na Figura 2.
 
 ---
 
