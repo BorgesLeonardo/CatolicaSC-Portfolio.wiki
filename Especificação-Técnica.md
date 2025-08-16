@@ -212,11 +212,7 @@ A **Figura 6** detalha a arquitetura em contêineres da plataforma, mostrando os
 Os contêineres destacados são:
 
 - **Frontend Web** («container»): Vue.js + Quasar; interface responsiva para criação/visualização de projetos e início de doações.   
-- **Serviço de Doações** («container»): Node.js + Express; CRUD de doações, geração de QR Codes e confirmação de pagamento.  
-- **Serviço de Autenticação** («container»): Node.js + Express; gerencia cadastro, login e tokens JWT.  
-- **Serviço de Projetos** («container»): Node.js + Express; CRUD de projetos e consulta de detalhes.  
-- **Adaptador de Email** («container»): Node.js; envia emails de confirmação via SMTP/REST.  
-- **Adaptador de Pagamento** («container»): Node.js; integra com o Gateway de Pagamento para geração e validação de QR Codes.  
+- ** API Backend** («container»): Node.js + Express + Prisma; monolito que expõe API REST (HTTPS/JSON), gerencia autenticação via JWT, implementa regras de negócio e faz a persistência de usuários, campanhas e doações.
 - **PostgreSQL** («container»): banco relacional interno que armazena usuários, projetos e doações.  
 - **Gateway de Pagamento** («external_container»): serviço externo de geração de QR Codes e processamento de transações.  
 - **Serviço de Email** («external_container»): serviço externo de envio de notificações e confirmações por email.  
@@ -229,9 +225,9 @@ Nesta seção, está o diagrama entidade-relacionamento que reflete a estrutura 
 
 <p align="center">
   <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/diagramabancodados.png?raw=true" 
-   alt="Figura 10: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
+   alt="Figura 7: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
 </p>
-<p align="center"><em>Figura 10: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em></p>
+<p align="center"><em>Figura 7: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em></p>
 
 - **users**: armazena informações dos usuários cadastrados, incluindo nome completo, e-mail e senha criptografada, além dos timestamps de criação e atualização.
 - **categories**: lista as categorias pré-definidas (Artes, Tecnologia, Inovação etc.) para classificar cada campanha.
