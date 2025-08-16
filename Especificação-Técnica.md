@@ -76,24 +76,41 @@ Na **Figura 1** é apresentado o conjunto mínimo de funcionalidades disponívei
 * **«include» listar campanhas → Visualizar campanha:** o detalhamento de uma campanha só pode ser alcançado após a sua seleção na listagem pública.
 * **Extensão futura:** Após Cadastrar usuário ou **Autenticar usuário**, o ator deixa de ser “Visitante” e passa a interagir como Usuário Autenticado, liberando os casos de uso retratados na Figura 2.
 
+**Visão geral **
+
+Neste diagrama evidencia que, mesmo sem autenticação, a plataforma já oferece valor ao público, permitindo a exploração das campanhas, enquanto incentiva o cadastro para liberar funcionalidades avançadas. Dessa forma, atende-se ao fluxo de prospecção de novos usuários e garante-se transparência sobre os projetos publicados, em conformidade com os requisitos funcionais RF01 a RF06.
+
 ---
 
 ### Diagrama de Caso de Uso – Usuário Autenticado
 
 <p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/usuarioautenticadov3.drawio.png?raw=true"
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/usuarioautenticado.png?raw=true"
    alt="Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding" width="600">
 </p>
-<p align="center"><em>Figura 2: Casos de Uso para Usuário Autenticado no Sistema Crowdfunding</em></p>
+<p align="center"><em>Figura 2:  Casos de Uso para Usuário Autenticado no Sistema Crowdfunding</em></p>
 
-A Figura 2 ilustra as funcionalidades acessíveis ao ator **Usuário Autenticado**:
+Na **Figura 2** é apresentado o diagrama que evidencia as funcionalidades disponíveis a um usuário que já tenha realizado login na Plataforma de Crowdfunding. Os casos de uso concentram-se em três frentes: navegação geral, apoio a campanhas e interação via comentários, com integração de pagamento por QR Code junto ao provedor Mercado Pago. Abaixo, a descrição de cada função representada.
 
-- **Autenticação e Gerenciamento**: validação de credenciais e gerenciamento do perfil do usuário.  
-- **Dashboard do usuário**: painel personalizado mostrando campanhas criadas e apoio recebido.  
-- **Criação de projetos/campanhas**: permite ao usuário criar novas campanhas para captação de recursos.  
-- **Editar/Excluir Campanhas**: manutenção das próprias campanhas já criadas.  
-- **Visualização de campanha**: consulta detalhada de qualquer campanha (própria ou de outros usuários).  
-- **Sistema de Comentários**: possibilita adicionar e visualizar comentários em campanhas.
+* **Listar campanhas:** apresenta a lista de campanhas ativas, com possibilidade de filtro e ordenação. A partir dessa listagem há relação «include» com Visualizar campanha (RF06), pois o detalhamento parte da lista.
+* **Visualizar campanha:** exibe a página completa da campanha selecionada (título, descrição, valor arrecadado, meta, prazo, criador). É o ponto de partida para Apoiar campanha (RF07) e pode habilitar comentar campanha (RF10).
+* **Apoiar campanha:** permite ao usuário efetuar uma contribuição financeira na campanha. Este caso inclui:
+-  **Registrar apoio:** persistência da transação, vinculando usuário, campanha, valor e data.
+-  **Gerar QR Code:** emissão do QR Code de pagamento para concluir a doação.
+* **Comentar campanha:** possibilita inserir e consultar comentários públicos da campanha, incentivando a interação entre criadores e apoiadores.
+
+**Relações entre casos de uso**
+* **«include» Listar campanhas → Visualizar campanha:** o detalhamento depende da navegação pela lista (RF05 → RF06).
+* **«include» Apoiar campanha → Registrar apoio:** toda contribuição registrada deve ser persistida com rastreabilidade (RF07 → RF08).
+* **«include» Apoiar campanha → Gerar QR Code:** a etapa de pagamento por QR Code faz parte do fluxo principal (RF07 → RF09).
+* **«extend» Visualizar campanha → Comentar campanha:** comentários ficam disponíveis como extensão do detalhamento (RF06 → RF10).
+
+**Dependências externas**
+* Gerar QR Code (RF09) integra-se ao ator externo Mercado Pago, que recebe a solicitação de geração do QR Code e retorna o código («Solicitar QR Code» / «Devolver QR Code»), sem que a plataforma armazene dados sensíveis de pagamento.
+
+**Visão geral**
+
+Com esse conjunto de casos de uso, a Figura 2 demonstra que, após autenticado, o usuário ganha controle total sobre o ciclo de vida de suas campanhas e mantém acesso irrestrito à descoberta, apoio e interação com campanhas da comunidade, atendendo integralmente aos requisitos funcionais identificados para a plataforma de crowdfunding simplificada.
 
 ---
 
