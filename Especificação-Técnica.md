@@ -186,7 +186,7 @@ Os modelos C4[2] (Context, Containers, Components, Code) oferecem uma estrutura 
 ### Contexto (Context) – Nível 1  
 
 <p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/contexto.png?raw=true" 
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/c4-contexto.png?raw=true" 
    alt="Figura 5: Diagrama de Contexto da Plataforma de Crowdfunding Simplificada" width="600">
 </p>
 <p align="center"><em>Figura 5: Diagrama de Contexto da Plataforma de Crowdfunding Simplificada</em></p>
@@ -198,13 +198,12 @@ Os elementos identificados são:
 - **Plataforma de Crowdfunding Simplificada** («system»): permite criação de projetos, gerenciamento de doações e geração de QR Codes.  
 - **PostgreSQL** («external_system»): banco relacional que armazena usuários, projetos e doações.  
 - **Gateway de Pagamento** («external_system»): serviço externo para geração de QR Codes e processamento de transações.  
-- **Serviço de Email** («external_system»): serviço externo de envio de confirmações de cadastro e pagamento.  
-- **Data Warehouse** («external_system»): armazena dados históricos em esquema estrela para análises de BI.   
+- **Serviço de Email** («external_system»): serviço externo de envio de confirmações de cadastro e pagamento.    
 
 ### Contêineres (Containers) – Nível 2  
 
 <p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/conteineres.png?raw=true" 
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/c4-conteineres.png?raw=true" 
    alt="Figura 6: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
 </p>
 <p align="center"><em>Figura 6: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em></p>
@@ -212,133 +211,17 @@ Os elementos identificados são:
 A **Figura 6** detalha a arquitetura em contêineres da plataforma, mostrando os componentes de infraestrutura e suas interações.  
 Os contêineres destacados são:
 
-- **Frontend Web** («container»): Vue.js + Quasar; interface responsiva para criação/visualização de projetos e início de doações.  
-- **Serviço de ETL** («container»): Node.js; processos agendados de extração, transformação e carga de dados do PostgreSQL para o Data Warehouse.  
+- **Frontend Web** («container»): Vue.js + Quasar; interface responsiva para criação/visualização de projetos e início de doações.   
 - **Serviço de Doações** («container»): Node.js + Express; CRUD de doações, geração de QR Codes e confirmação de pagamento.  
 - **Serviço de Autenticação** («container»): Node.js + Express; gerencia cadastro, login e tokens JWT.  
 - **Serviço de Projetos** («container»): Node.js + Express; CRUD de projetos e consulta de detalhes.  
 - **Adaptador de Email** («container»): Node.js; envia emails de confirmação via SMTP/REST.  
 - **Adaptador de Pagamento** («container»): Node.js; integra com o Gateway de Pagamento para geração e validação de QR Codes.  
 - **PostgreSQL** («container»): banco relacional interno que armazena usuários, projetos e doações.  
-- **Data Warehouse** («container»): PostgreSQL/OLAP; armazena dados históricos em esquema estrela para relatórios e dashboards de BI.  
 - **Gateway de Pagamento** («external_container»): serviço externo de geração de QR Codes e processamento de transações.  
 - **Serviço de Email** («external_container»): serviço externo de envio de notificações e confirmações por email.  
-- **Analista de BI** («person»): consome relatórios e dashboards gerados a partir do Data Warehouse.  
 
 ---
-
-### Componentes (Components) – Nível 3
-
-
-**API Backend**
-
-<p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/backendC4.png?raw=true" 
-   alt="Figura 7: Diagrama de Componentes do API Backend" width="600">
-</p>
-<p align="center"><em>Figura 7: Diagrama de Componentes do API Backend</em></p>
-
-O container **API Backend** é composto pelos seguintes componentes:
-
-- **ControllerUsuario [Express Controller]**  
-  - Gerencia login, cadastro e perfil de usuários.  
-  - Invoca **AuthService** para geração/validação de JWT.  
-  - Interage com **UserModel** para persistência de dados.
-
-- **AuthMiddleware [Express Middleware]**  
-  - Valida o JWT em rotas protegidas, garantindo que apenas usuários autenticados acessem recursos restritos.
-
-- **ControllerProjeto [Express Controller]**  
-  - Exponibiliza operações CRUD para campanhas.  
-  - Aplica regras de negócio definidas em **ProjectService**.
-
-- **ControllerDoacao [Express Controller]**  
-  - Gerencia o fluxo de doação e confirmação de pagamento.  
-  - Solicita geração de QR Code via **QRCodeService** e aplica regras de **DonationService**.
-
-- **AuthService [Service]**  
-  - Responsável pela geração e validação de tokens JWT.
-
-- **UserModel [ORM Model]**  
-  - Define o esquema de persistência de usuários no banco de dados.
-
-- **ProjectService [Service]**  
-  - Contém as regras de negócio para criação, leitura, atualização e exclusão de campanhas.
-
-- **ProjectModel [ORM Model]**  
-  - Define o esquema de persistência de campanhas.
-
-- **DonationService [Service]**  
-  - Contém as regras de negócio para processamento de doações.
-
-- **DonationModel [ORM Model]**  
-  - Define o esquema de persistência de doações.
-
-- **QRCodeService [Service]**  
-  - Geração de QR Codes para transações de doação.
-
----
-
-**Frontend Web**
-
-<p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/frontendC4.png?raw=true" 
-   alt="Figura 8: Diagrama de Componentes do API Backend" width="600">
-</p>
-
-<p align="center"><em>Figura 8: Diagrama de Componentes do Frontend Web </em></p>
- 
-O container **Frontend Web** inclui os seguintes componentes:
-
-- **LoginView [Vue Component]**  
-  - Formulário de login e obtenção de token JWT (POST /auth/login).
-
-- **DashboardView [Vue Component]**  
-  - Painel do usuário com resumo de campanhas e doações (GET /users/{id}/dashboard).
-
-- **CampaignListView [Vue Component]**  
-  - Lista de campanhas ativas (GET /campaigns).
-
-- **CampaignDetailView [Vue Component]**  
-  - Detalhes de campanha e botão de apoio (GET /campaigns/{id}).
-
-- **CreateCampaignForm [Vue Component]**  
-  - Formulário de criação/edição de campanhas (POST/PUT /campaigns).
-
-- **DonateForm [Vue Component]**  
-  - Formulário de doação com geração de QR Code (POST /donations).
-
-- **CommentSection [Vue Component]**  
-  - Área de comentários vinculada a cada campanha (POST/GET /campaigns/{id}/comments).
-
-- **ApiClient [Service]**  
-  - Encapsula todas as chamadas REST ao API Backend.
-
----
-
-**Data Warehouse**
-<p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/warehouse.png?raw=true" 
-   alt="Figura 9: Diagrama de Componentes do API Backend" width="600">
-</p>
-<p align="center"><em>Figura 9: Diagrama de Componentes do Data Warehouse</em></p>
-
-O container **Data Warehouse** é composto pelos seguintes componentes:
-
-- **ETLJob [Batch Job]**  
-  - Extrai dados do banco de produção e carrega as dimensões e fatos no DW.
-
-- **DimUsers [Dimension Table]**  
-  - Armazena atributos de usuários para análise histórica.
-
-- **DimCampaigns [Dimension Table]**  
-  - Armazena atributos de campanhas para análise histórica.
-
-- **FactDonations [Fact Table]**  
-  - Registra fatos de doações para relatórios e métricas.
-
-- **ReportingService [Service]**  
-  - API analítica que consulta dimensões e fatos e gera dashboards.
 
 ## 2.2.4. Modelagem Banco de Dados
 >
@@ -361,30 +244,6 @@ Os relacionamentos estão definidos da seguinte forma:
 - Cada **campaign** pertence a uma **category**.
 - Usuários podem fazer várias **contributions** em diferentes **campaigns**.
 - Usuários podem adicionar múltiplos **comments** em campanhas, registrando interações e feedback.
-
-## 2.2.5. Modelagem do Banco de Dados (Schema Estrela)
-
-Nesta seção apresentamos o esquema estrela do Data Warehouse, projetado para oferecer alta performance analítica e manter a integridade referencial das informações.
-
-<p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/diagramaWareHouse.png?raw=true" 
-   alt="Figura 11: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
-</p>
-<p align="center"><em>Figura 11: Diagrama Estrela do Data Warehouse</em></p>
-
-No centro do modelo está a tabela de fatos **fact_contributions**, que armazena cada contribuição financeira feita pelos usuários. Ela referencia as dimensões temporais, de usuário, de campanha e de categoria, além de registrar meios e status de pagamento e o valor de cada aporte.
-
-Ao redor da tabela de fatos, temos quatro dimensões:
-
-- **dimension_date**: oferece diferentes níveis de granularidade temporal (dia, mês, trimestre, ano, semana e dia da semana), permitindo análises de linhas do tempo e tendências.
-
-- **dimension_user**: contém informações sobre os usuários cadastrados (identificador, nome, e-mail e data de registro), habilitando cortes analíticos por perfil de contribuinte.
-
-- **dimension_category**: lista todas as categorias de campanhas (por exemplo “Tecnologia”, “Artes”, “Inovação”), facilitando a segmentação por tema.
-
-- **dimension_campaign**: reúne metadados de cada projeto (identificador, criador, categoria, título, descrição, meta financeira, datas de início e fim e link de imagem), possibilitando análise de desempenho por campanha.
-
-Esse modelo estrela garante que consultas a grandes volumes de dados — como total de contribuições por período, participação de usuários por categoria ou evolução de metas financeiras — sejam executadas com eficiência e clareza.  
 
 # 2.3. Stack Tecnológica
 
