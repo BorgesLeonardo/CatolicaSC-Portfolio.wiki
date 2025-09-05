@@ -1,4 +1,4 @@
-# Crowdfunding Simplificado
+# Crowdfunding
 
 Nome do Estudante: Leonardo Pereira Borges.
 
@@ -8,13 +8,13 @@ Data de Entrega: 29/11/2025.
 
 ## Resumo
 
-Este documento apresenta os fundamentos teóricos e técnicos para o desenvolvimento de uma aplicação web de crowdfunding simplificado. O objetivo principal é oferecer uma plataforma intuitiva e acessível, permitindo que usuários registrem seus próprios projetos e contribuam financeiramente com iniciativas de terceiros.
+Este documento apresenta os fundamentos teóricos e técnicos para o desenvolvimento de uma aplicação web de crowdfunding. O objetivo principal é oferecer uma plataforma intuitiva e acessível, permitindo que usuários registrem seus próprios projetos e contribuam financeiramente com iniciativas de terceiros.
 
 ## Introdução
 
 O crowdfunding é uma técnica de financiamento coletivo que permite a colaboração voluntária de pessoas em projetos através de doações financeiras.  Com o progresso tecnológico e o aumento da conectividade digital, este modelo tornou-se popular globalmente, sobretudo por meio de plataformas digitais que simplificam a interação entre os idealizadores e os apoiadores.
 
-Neste contexto, a criação de uma plataforma web de crowdfunding simplificada representa uma ótima chance de utilizar, na prática, os princípios básicos da Engenharia de Software.  Este tipo de sistema requer a aplicação de princípios cruciais como arquitetura de software, segurança da informação, administração e armazenamento de dados, design responsivo e experiência do usuário, além de favorecer a integração com serviços externos, tais como métodos de pagamento.
+Neste contexto, a criação de uma plataforma web de crowdfunding representa uma ótima chance de utilizar, na prática, os princípios básicos da Engenharia de Software.  Este tipo de sistema requer a aplicação de princípios cruciais como arquitetura de software, segurança da informação, administração e armazenamento de dados, design responsivo e experiência do usuário, além de favorecer a integração com serviços externos, tais como métodos de pagamento.
 
 Objetivo final do projeto é:
 
