@@ -64,7 +64,7 @@ Nesta seção, é abordada a representação dos Requisitos Funcionais (RFs) por
 ### Diagrama de Caso de Uso – Acesso Público
 
 <p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/acessopublico.png?raw=true" 
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/AcessoPublico.png?raw=true" 
    alt="Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding" width="600">
 </p>
 <p align="center"><em>Figura 1: Casos de Uso para Visitante no Sistema Crowdfunding</em></p>
