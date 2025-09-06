@@ -151,7 +151,7 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 ## 2.2.1. Visão Inicial da Arquitetura
 
 <p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/arquitetura.png?raw=true" 
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/Arquitetura.png?raw=true" 
    alt="Figura 4: Visão Arquitetura Simples" width="600">
 </p>
 <p align="center"><em>Figura 4: Visão Arquitetura Simples</em></p>
