@@ -43,5 +43,3 @@
 > [19] CLERK (Express). Quickstart / SDK. Disponível em: https://clerk.com/docs/quickstarts/express. Acesso em: 05 set. 2025.  
 >
 > [20] SUPABASE (PostgreSQL). Visão geral do banco de dados. Disponível em: https://supabase.com/docs/guides/database/overview. Acesso em: 05 set. 2025.
-
-## Avaliações de Professores
