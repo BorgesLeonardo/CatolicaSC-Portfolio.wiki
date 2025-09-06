@@ -173,10 +173,10 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 **Contexto (Nível 1):** incluir **Clerk** como provedor de identidade (autenticação/conta) e **Supabase** como banco PostgreSQL gerenciado. 
 
 <p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/c4-contexto.png?raw=true" 
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/Contexto.png?raw=true" 
    alt="Figura 5: Diagrama de Contexto da Plataforma de Crowdfunding" width="600">
 </p>
-<p align="center"><em>Figura 5: Diagrama de Contexto da Plataforma de Crowdfunding Simplificada</em></p>
+<p align="center"><em>Figura 5: Diagrama de Contexto da Plataforma de Crowdfunding</em></p>
 
  
 **Contêineres (Nível 2):**
@@ -187,17 +187,17 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 - **Gateway de Pagamento/Email:** serviços externos já previstos.
 
 <p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/c4-conteineres.png?raw=true" 
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/Conteineres.png?raw=true" 
    alt="Figura 6: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada" width="600">
 </p>
-<p align="center"><em>Figura 6: Diagrama de Contêineres da Plataforma de Crowdfunding Simplificada</em></p>
+<p align="center"><em>Figura 6: Diagrama de Contêineres da Plataforma de Crowdfunding</em></p>
 
 ## 2.2.4. Modelagem Banco de Dados
 
 > Com o uso do **Clerk**, **senhas não são armazenadas localmente**. O cadastro local de usuários mantém apenas dados necessários ao domínio.
 
 <p align="center">
-  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/diagramabancodados.png?raw=true" 
+  <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/DB.png?raw=true" 
    alt="Figura 7: Diagrama de Contêineres da Plataforma de Crowdfunding" width="600">
 </p>
 <p align="center"><em>Figura 7: Diagrama de Contêineres da Plataforma de Crowdfunding</em></p>
