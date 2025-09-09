@@ -49,7 +49,7 @@ A seção de Requisitos de Software apresenta os componentes funcionais e não f
 >
 > **Disponibilidade inicial (RNF04):** A aplicação será disponibilizada apenas em idioma português e acessível exclusivamente por navegadores web (sem versão mobile nativa).  
 >
-> **Integração com serviço de pagamento (RNF05):** A aplicação deve utilizar uma API externa confiável (como Mercado Pago) para geração de QR Codes e simulação de pagamentos.  
+> **Integração com serviço de pagamento (RNF05):** A aplicação deve utilizar uma API externa confiável (**Stripe**) para geração de links/checkout e simulação de pagamentos.  
 >
 > **Armazenamento persistente (RNF06):** Todos os dados do sistema devem ser armazenados de forma segura e persistente em um **PostgreSQL em nuvem via Supabase**.  
 >
@@ -107,7 +107,7 @@ Na **Figura 2** é apresentado o diagrama com as funcionalidades para quem já r
 **Dependências externas**
 
 - **Clerk** (autenticação e perfil do usuário).
-- **Mercado Pago** (QR Code/pagamento).
+- **Stripe** (Checkout/Payment Links e QR Code).
 
 **Visão geral**
 
@@ -127,7 +127,7 @@ Na **Figura 3** é apresentado o fluxo completo quando um **Usuário Autenticado
 
 - **Apoiar campanha:** recebe o valor, valida prazo/status e inicia registro e geração de QR Code.
 - **Registrar apoio:** persiste contribuição (usuário, campanha, valor, status) no **Supabase/PostgreSQL**.
-- **Gerar QR Code:** integra **Mercado Pago** para criar o QR Code e concluir pagamento.
+- **Gerar QR Code:** integra **Stripe** para criar o link de pagamento (Checkout/Payment Link) e concluir pagamento; o QR Code é disponibilizado a partir desse link.
 
 **Relações**
 
@@ -157,7 +157,7 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 <p align="center"><em>Figura 4: Visão Arquitetura Simples</em></p>
 
 - **Camada de Interface Gráfica (Frontend):** SPA com **Quasar (Vue 3)** e **Clerk (Vue SDK)** para registro/login/conta e guards de rotas.
-- **Camada de Serviço (Backend):** **Node.js + Express**, valida **token/JWT do Clerk** em rotas privadas, implementa regras de negócio, integra **Mercado Pago** e acessa o banco via **Prisma**.
+- **Camada de Serviço (Backend):** **Node.js + Express**, valida **token/JWT do Clerk** em rotas privadas, implementa regras de negócio, integra **Stripe** e acessa o banco via **Prisma**.
 - **Camada de Acesso aos Dados (Persistência):** **PostgreSQL (Supabase)** para armazenamento persistente (usuários, campanhas, apoios, comentários) com integridade e performance.
 
 ## 2.2.2. Padrões de Arquitetura
@@ -231,7 +231,7 @@ Relacionamentos permanecem: um usuário pode criar várias campanhas; campanhas 
 - **PostgreSQL (Supabase):** Banco relacional gerenciado em nuvem.
 - **Prisma ORM:** Acesso ao PostgreSQL (Supabase) com segurança e produtividade.
 - **JWT (JSON Web Token):** Tokens emitidos/geridos pelo **Clerk** para autenticação e controle de sessão.
-- **Mercado Pago SDK:** Integração de pagamentos e geração de **QR Codes**.
+- **Stripe SDK/API:** Integração de pagamentos (Checkout/Payment Links) e disponibilização de **QR Code** a partir do link de checkout.
 - **Axios:** Comunicação HTTP entre Quasar e backend.
 - **Vue Router:** Navegação e rotas protegidas para usuários autenticados.
 
@@ -244,7 +244,7 @@ Relacionamentos permanecem: um usuário pode criar várias campanhas; campanhas 
 # 2.4. Considerações de Segurança
 
 **Autenticação Segura:** Realizada pelo **Clerk** (Vue/SDK). O backend **não armazena senhas** e **valida o token/JWT do Clerk** em todas as rotas privadas, garantindo acesso seguro às funcionalidades.  
-**Pagamento Seguro:** Integração com **Mercado Pago** para gerar **QR Codes únicos** e concluir as doações; dados sensíveis de pagamento permanecem no provedor.  
+**Pagamento Seguro:** Integração com **Stripe** para gerar **links/checkout** e concluir as doações; dados sensíveis de pagamento permanecem no provedor.  
 **Persistência em Nuvem:** **Supabase (PostgreSQL)** com conexão segura e políticas de acesso adequadas; apenas dados mínimos de perfil são sincronizados/localizados para relacionamentos internos.
 
 ---
