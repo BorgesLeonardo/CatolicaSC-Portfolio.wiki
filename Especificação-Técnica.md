@@ -35,7 +35,7 @@ A seção de Requisitos de Software apresenta os componentes funcionais e não f
 >
 > **Dashboard do usuário (RF09):** O sistema deve apresentar um painel exclusivo para cada usuário, com informações sobre campanhas criadas, valores arrecadados e apoios realizados.  
 >
-> **Geração de QR Code para pagamento (RF10):** Ao confirmar um apoio, o sistema deve gerar um QR Code contendo os dados de pagamento para facilitar a transação via plataformas integradas.  
+> **Checkout/Payment Link do Stripe (RF10):** Ao confirmar um apoio, o sistema deve criar/abrir um **Checkout/Payment Link do Stripe** para facilitar a transação.  
 >
 > **Sistema de Comentários (RF11):** O sistema de comentários deverá possibilitar a participação de usuários autenticados nas campanhas, mostrando o conteúdo do comentário, a data e hora de publicação, além do nome do usuário.
 
@@ -49,7 +49,7 @@ A seção de Requisitos de Software apresenta os componentes funcionais e não f
 >
 > **Disponibilidade inicial (RNF04):** A aplicação será disponibilizada apenas em idioma português e acessível exclusivamente por navegadores web (sem versão mobile nativa).  
 >
-> **Integração com serviço de pagamento (RNF05):** A aplicação deve utilizar uma API externa confiável (**Stripe**) para geração de links/checkout e simulação de pagamentos.  
+> **Integração com serviço de pagamento (RNF05):** A aplicação deve utilizar uma API externa confiável (**Stripe**) para **Checkout/Payment Links** e simulação de pagamentos.  
 >
 > **Armazenamento persistente (RNF06):** Todos os dados do sistema devem ser armazenados de forma segura e persistente em um **PostgreSQL em nuvem via Supabase**.  
 >
@@ -95,19 +95,19 @@ Mesmo sem autenticação, a plataforma oferece valor permitindo explorar campanh
 </p>
 <p align="center"><em>Figura 2: Casos de Uso para usuário autenticado no Sistema Crowdfunding</em></p>
 
-Na **Figura 2** é apresentado o diagrama com as funcionalidades para quem já realizou login (sessão do **Clerk** válida). Os casos concentram-se em navegação, apoio a campanhas e comentários, mantendo a integração de pagamento por QR Code.
+Na **Figura 2** é apresentado o diagrama com as funcionalidades para quem já realizou login (sessão do **Clerk** válida). Os casos concentram-se em navegação, apoio a campanhas e comentários, mantendo a integração de pagamento **via Stripe Checkout/Payment Links**.
 
 - **Listar campanhas** → «include» **Visualizar campanha** (RF05 → RF06).
 - **Visualizar campanha**: ponto de partida para **Apoiar campanha** (RF07) e **Comentar campanha**.
 - **Apoiar campanha** (RF07) inclui:
   - **Registrar apoio** (RF08).
-  - **Gerar QR Code** (RF10).
+  - **Iniciar Checkout/Payment Link (Stripe)** (RF10).
 - **Comentar campanha**: comentários públicos (usuário autenticado via **Clerk**).
 
 **Dependências externas**
 
 - **Clerk** (autenticação e perfil do usuário).
-- **Stripe** (Checkout/Payment Links e QR Code).
+- **Stripe** (Checkout/Payment Links).
 
 **Visão geral**
 
@@ -125,14 +125,14 @@ Após autenticado pelo **Clerk**, o usuário controla o ciclo de vida de suas ca
 
 Na **Figura 3** é apresentado o fluxo completo quando um **Usuário Autenticado** (sessão **Clerk** válida) decide contribuir financeiramente para uma campanha. A **persistência** é feita no **PostgreSQL (Supabase)**.
 
-- **Apoiar campanha:** recebe o valor, valida prazo/status e inicia registro e geração de QR Code.
+- **Apoiar campanha:** recebe o valor, valida prazo/status e inicia registro e **abertura do Checkout/Payment Link**.
 - **Registrar apoio:** persiste contribuição (usuário, campanha, valor, status) no **Supabase/PostgreSQL**.
-- **Gerar QR Code:** integra **Stripe** para criar o link de pagamento (Checkout/Payment Link) e concluir pagamento; o QR Code é disponibilizado a partir desse link.
+- **Iniciar Checkout/Payment Link:** integra **Stripe** para criar/abrir o link de pagamento (**Checkout/Payment Link**) e concluir o pagamento.
 
 **Relações**
 
 - **«include»** Apoiar campanha → Registrar apoio.
-- **«include»** Apoiar campanha → Gerar QR Code.
+- **«include»** Apoiar campanha → Iniciar Checkout/Payment Link.
 
 **Visão geral**
 
@@ -194,25 +194,71 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 
 ## 2.2.4. Modelagem Banco de Dados
 
-> Com o uso do **Clerk**, **senhas não são armazenadas localmente**. O cadastro local de usuários mantém apenas dados necessários ao domínio.
+> Com o uso do **Clerk**, senhas não são armazenadas localmente (apenas metadados do usuário). Pagamentos via **Stripe (Checkout / Payment Links)** 
+
+> O modelo utiliza **enums** para estados de campanha e contribuições, além de **índices** para consultas críticas (por campanha, status e datas).
 
 <p align="center">
   <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/DB.png?raw=true" 
-   alt="Figura 7: Diagrama de Contêineres da Plataforma de Crowdfunding" width="600">
+   alt="Figura 7: Diagrama do Banco de Dados da Plataforma de Crowdfunding" width="600">
 </p>
-<p align="center"><em>Figura 7: Diagrama de Contêineres da Plataforma de Crowdfunding</em></p>
+<p align="center"><em>Figura 7: Diagrama do Banco de Dados da Plataforma de Crowdfunding</em></p>
 
-- **users:**
-  - `id` (PK)
-  - `clerk_user_id` (**único**) – referência ao usuário no Clerk
-  - `email` (**único**), `name`, `image_url` (metadados essenciais)
-  - `created_at`, `updated_at`
-- **categories:** categorias pré-definidas para classificar campanhas.
-- **campaigns:** título, descrição, meta, data de término, imagem, FK para `users` (criador) e `categories`.
-- **contributions:** usuário, campanha, valor, referência de pagamento, URL do QR Code, status, `created_at`.
-- **comments:** campanha, autor (FK `users`), conteúdo, timestamp.
+* **users:**
 
-Relacionamentos permanecem: um usuário pode criar várias campanhas; campanhas pertencem a uma categoria; usuários podem contribuir e comentar em diversas campanhas.
+  * `id` (PK — uuid), `clerk_user_id` (**único**), `email` (**único**), `name`, `image_url`
+  * `role` (**enum** `user|admin`, *default:* `user`)
+  * `created_at`, `updated_at` *(sugerir trigger para auto-update)*
+
+* **categories:** categorias pré-definidas para classificar campanhas.
+
+  * `id` (PK — uuid), `name` (**único**), `description`
+
+* **campaigns:** metadados da campanha e integração com Stripe Payment Links.
+
+  * `id` (PK — uuid), `creator_id` (FK → `users.id`), `category_id` (FK → `categories.id`)
+  * `slug` (**único**), `title`, `description`, `goal` (numeric(12,2) > 0)
+  * `status` (**enum** `draft|active|paused|completed|canceled`)
+  * `start_date`, `end_date`, `image_url`
+  * **Stripe:** `stripe_product_id`, `stripe_price_id`, `stripe_payment_link_url`
+  * `created_at`, `updated_at`
+  * **Índices comuns:** `(creator_id)`, `(category_id)`, `(slug)`, `(status)`
+
+* **contributions:** registro de apoios e referência ao fluxo de pagamento no Stripe.
+
+  * `id` (PK — uuid), `user_id` (FK → `users.id`), `campaign_id` (FK → `campaigns.id`)
+  * `amount` (numeric(12,2) > 0), `currency` (char(3), *default:* `BRL`)
+  * **Stripe:** `stripe_checkout_session_id`, `stripe_payment_intent_id`
+  * `status` (**enum** `pending|paid|failed|refunded|canceled`)
+  * `is_anonymous` (bool, *default:* `false`), `created_at`
+  * **Índices comuns:** `(user_id)`, `(campaign_id)`, `(campaign_id, status)`, `(campaign_id, created_at)`, `(stripe_payment_intent_id)`, `(stripe_checkout_session_id)`
+
+* **comments:** comentários vinculados às campanhas.
+
+  * `id` (PK — uuid), `campaign_id` (FK → `campaigns.id`), `author_user_id` (FK → `users.id`)
+  * `content`, `created_at`, `deleted_at` *(soft delete)*
+  * **Índices comuns:** `(campaign_id)`, `(author_user_id)`, `(created_at)`
+
+* **webhook\_events:** auditoria e idempotência de webhooks (Stripe).
+
+  * `id` (PK — uuid), `provider` (*default:* `stripe`), `event_id` (**único**), `type`, `payload (jsonb)`
+  * `contribution_id` (FK opcional), `received_at` (*default:* `now()`), `processed_at`, `signature_verified` (*default:* `true`)
+  * **Índices comuns:** `(provider)`, `(type)`, `(processed_at)`
+
+**Enums utilizadas**
+
+* `campaign_status`: `draft | active | paused | completed | canceled`
+* `contribution_status`: `pending | paid | failed | refunded | canceled`
+* `user_role`: `user | admin`
+
+**Relacionamentos**
+
+* Um **usuário** pode criar várias **campanhas** (`campaigns.creator_id → users.id`);
+* **Campanhas** pertencem a uma **categoria** (`campaigns.category_id → categories.id`);
+* **Usuários** podem **contribuir** para várias **campanhas** (`contributions.user_id → users.id`; `contributions.campaign_id → campaigns.id`);
+* **Usuários** podem **comentar** em várias **campanhas** (`comments.author_user_id → users.id`; `comments.campaign_id → campaigns.id`);
+* **Webhook events** podem referenciar opcionalmente uma **contribution** (`webhook_events.contribution_id → contributions.id`).
+
 
 ---
 
@@ -231,7 +277,7 @@ Relacionamentos permanecem: um usuário pode criar várias campanhas; campanhas 
 - **PostgreSQL (Supabase):** Banco relacional gerenciado em nuvem.
 - **Prisma ORM:** Acesso ao PostgreSQL (Supabase) com segurança e produtividade.
 - **JWT (JSON Web Token):** Tokens emitidos/geridos pelo **Clerk** para autenticação e controle de sessão.
-- **Stripe SDK/API:** Integração de pagamentos (Checkout/Payment Links) e disponibilização de **QR Code** a partir do link de checkout.
+- **Stripe SDK/API:** Integração de pagamentos (**Checkout/Payment Links**).
 - **Axios:** Comunicação HTTP entre Quasar e backend.
 - **Vue Router:** Navegação e rotas protegidas para usuários autenticados.
 
@@ -244,7 +290,7 @@ Relacionamentos permanecem: um usuário pode criar várias campanhas; campanhas 
 # 2.4. Considerações de Segurança
 
 **Autenticação Segura:** Realizada pelo **Clerk** (Vue/SDK). O backend **não armazena senhas** e **valida o token/JWT do Clerk** em todas as rotas privadas, garantindo acesso seguro às funcionalidades.  
-**Pagamento Seguro:** Integração com **Stripe** para gerar **links/checkout** e concluir as doações; dados sensíveis de pagamento permanecem no provedor.  
+**Pagamento Seguro:** Integração com **Stripe** para **Checkout/Payment Links** e conclusão das doações; dados sensíveis de pagamento permanecem no provedor.  
 **Persistência em Nuvem:** **Supabase (PostgreSQL)** com conexão segura e políticas de acesso adequadas; apenas dados mínimos de perfil são sincronizados/localizados para relacionamentos internos.
 
 ---
@@ -257,7 +303,7 @@ Esta seção define o plano de testes para garantir que todos os requisitos func
 
 - **Nível de testes**
   - **Unitário**: validar funções e métodos isoladamente.
-  - **Integração**: verificar a comunicação entre Backend (API) e **Supabase/PostgreSQL**; entre Backend e **Clerk** (validação de token); entre Backend e serviço de pagamento; entre Frontend e Backend.
+  - **Integração**: verificar a comunicação entre Backend (API) e **Supabase/PostgreSQL**; entre Backend e **Clerk** (validação de token); **entre Backend e Stripe (Checkout/Payment Links)**; entre Frontend e Backend.
   - **Sistema**: testar o fluxo completo da aplicação em ambiente de homologação.
   - **Aceitação**: testes orientados a requisitos (RF01–RF11) com cenários reais de uso.
 
