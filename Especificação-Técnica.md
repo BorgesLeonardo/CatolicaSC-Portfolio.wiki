@@ -1,11 +1,11 @@
 # 3. Especificação Técnica
 
-Esta aplicação seguirá uma **arquitetura monolítica**, usando **Node.js (Express)** no backend, **Quasar Framework (Vue 3)** no frontend e **PostgreSQL** como banco de dados relacional.  
+Esta aplicação seguirá uma arquitetura monolítica, usando Node.js (Express) no backend, Quasar Framework (Vue 3) no frontend e PostgreSQL como banco de dados relacional.
 
-- **Autenticação e gerenciamento de usuários com Clerk (Vue.js)**, integrando o estado de sessão no frontend e a validação de token no backend;
-- **Banco de dados PostgreSQL em nuvem via Supabase**, mantendo acesso pelo Prisma ORM.
+* **Autenticação e gerenciamento de usuários** com Clerk (Vue.js), integrando o estado de sessão no frontend e a validação de token no backend;
+* **Banco de dados PostgreSQL**, mantendo acesso pelo Prisma ORM.
 
-O **Quasar** foi escolhido por sua competência em criar interfaces responsivas voltadas para desempenho e UX. O **Node.js** oferece uma estrutura leve e eficiente para as regras de negócio e integração com o banco. O **Clerk** centraliza a autenticação/gestão de contas de usuário e o **Supabase** provê PostgreSQL gerenciado em nuvem.
+O Quasar foi escolhido por sua competência em criar interfaces responsivas voltadas para desempenho e UX. O Node.js oferece uma estrutura leve e eficiente para as regras de negócio e integração com o banco. O Clerk centraliza a autenticação/gestão de contas de usuário e o PostgreSQL como banco de dados relacional.
 
 ---
 
@@ -15,49 +15,40 @@ A seção de Requisitos de Software apresenta os componentes funcionais e não f
 
 ## 3.1.1. Lista de Requisitos
 
+# Requisitos do Tema Proposto
+
+A seção de Requisitos de Software apresenta os componentes funcionais e não funcionais do software. Esses requisitos são fundamentais para assegurar que o aplicativo satisfaça as demandas dos usuários.
+
 ### Requisitos Funcionais (RF)
 
-> **Cadastro de usuários (RF01):** O sistema deve permitir o registro de novos usuários por meio dos componentes de UI do **Clerk** (Vue), com validação de campos e criação da conta. Os dados essenciais do perfil devem ser integrados ao PostgreSQL (Supabase) quando necessários às regras de negócio.  
->
-> **Autenticação de usuários (RF02):** O sistema deve permitir o acesso de usuários através do **Clerk** (e-mail/senha e demais métodos configurados), disponibilizando **token/JWT de sessão** para acesso às funcionalidades protegidas. O backend deve validar esse token em rotas privadas.  
->
-> **Criação de projetos/campanhas (RF03):** Devem ser permitidos aos usuários autenticados a criação de novas campanhas, incluindo título, descrição, objetivo financeiro, prazo final e imagem ilustrativa.  
->
-> **Edição e exclusão de projetos (RF04):** O sistema deve permitir que os autores editem ou excluam suas próprias campanhas, desde que ainda não tenham sido finalizadas.  
->
-> **Listagem de campanhas (RF05):** O sistema deve exibir uma listagem com todas as campanhas ativas, apresentando informações resumidas como título, imagem, e percentual da meta atingida.  
->
-> **Visualização de campanha (RF06):** O sistema deve exibir uma página de detalhes da campanha, contendo título, descrição completa, valor arrecadado, criador da campanha, prazo final e botão de apoio.  
->
-> **Apoio a campanhas (RF07):** O sistema deve permitir que qualquer usuário autenticado realize contribuições financeiras para campanhas disponíveis.  
->
-> **Registro de apoios (RF08):** Cada apoio realizado deve ser registrado no sistema, relacionando o usuário contribuinte, a campanha apoiada, o valor doado e a data da transação.  
->
-> **Dashboard do usuário (RF09):** O sistema deve apresentar um painel exclusivo para cada usuário, com informações sobre campanhas criadas, valores arrecadados e apoios realizados.  
->
-> **Checkout/Payment Link do Stripe (RF10):** Ao confirmar um apoio, o sistema deve criar/abrir um **Checkout/Payment Link do Stripe** para facilitar a transação.  
->
-> **Sistema de Comentários (RF11):** O sistema de comentários deverá possibilitar a participação de usuários autenticados nas campanhas, mostrando o conteúdo do comentário, a data e hora de publicação, além do nome do usuário.
+| Código | Prioridade | Requisito Funcional |
+|--------|------------|-------------------|
+| RF01 | Must | Cadastro de usuários: O sistema deve permitir registro via interface Clerk com validação de campos e integração automática com PostgreSQL para dados de perfil essenciais. |
+| RF02 | Must | Autenticação segura: Sistema de login via Clerk com geração de JWT para sessões e validação de token no backend para rotas protegidas. |
+| RF03 | Must | Criação de campanhas: Usuários autenticados podem criar campanhas com título, descrição, meta financeira, prazo, categoria e imagem ilustrativa. |
+| RF04 | Should | Gerenciamento de campanhas: Criadores podem editar ou excluir suas campanhas ativas, com controle de permissões baseado em propriedade. |
+| RF05 | Must | Listagem pública: Exibição de todas as campanhas ativas com informações resumidas, filtros por categoria e busca textual. |
+| RF06 | Must | Visualização detalhada: Página completa da campanha com descrição, progresso, criador, prazo e botão de apoio. |
+| RF07 | Must | Sistema de apoio: Usuários autenticados podem realizar contribuições financeiras com valores personalizados. |
+| RF08 | Must | Registro de contribuições: Persistência de todos os apoios relacionando usuário, campanha, valor e status da transação. |
+| RF09 | Could | Dashboard pessoal: Painel individual com campanhas criadas, valores arrecadados e histórico de apoios realizados. |
+| RF10 | Could | Checkout Stripe: Integração com Stripe Checkout para processamento seguro de pagamentos. |
+| RF11 | Could | Sistema de comentários: Comentários públicos em campanhas para usuários autenticados com moderação básica. |
+| RF12 | Could | Categorização: Sistema de categorias para organização e filtragem de campanhas. |
 
 ### Requisitos Não-Funcionais (RNF)
 
-> **Interface responsiva (RNF01):** A aplicação deve adaptar-se automaticamente a diferentes tamanhos e resoluções de tela, garantindo usabilidade em desktops.  
->
-> **Segurança de autenticação (RNF02):** A autenticação e o gerenciamento de contas devem ser realizados pelo **Clerk**. O backend deve validar **tokens/JWT do Clerk** em rotas privadas. **Senhas não serão armazenadas localmente**.  
->
-> **Usabilidade (RNF03):** A interface do sistema deve ser intuitiva, com navegação fluida e acessível, proporcionando uma boa experiência mesmo para usuários sem experiência técnica.  
->
-> **Disponibilidade inicial (RNF04):** A aplicação será disponibilizada apenas em idioma português e acessível exclusivamente por navegadores web (sem versão mobile nativa).  
->
-> **Integração com serviço de pagamento (RNF05):** A aplicação deve utilizar uma API externa confiável (**Stripe**) para **Checkout/Payment Links** e simulação de pagamentos.  
->
-> **Armazenamento persistente (RNF06):** Todos os dados do sistema devem ser armazenados de forma segura e persistente em um **PostgreSQL em nuvem via Supabase**.  
->
-> **Documentação do código (RNF07):** O projeto deve conter documentação básica, incluindo comentários explicativos no código-fonte e um arquivo README com instruções de instalação e uso.
+| Código | Prioridade | Requisito Não-Funcional |
+|--------|------------|------------------------|
+| RNF01 | Must | Responsividade: Interface adaptável para desktops, tablets e smartphones com breakpoints otimizados. |
+| RNF02 | Must | Segurança: Autenticação via Clerk, validação de JWT no backend, sanitização de inputs e proteção contra ataques comuns. |
+| RNF03 | Must | Usabilidade: Interface intuitiva com navegação fluida, feedback visual e acessibilidade básica (WCAG 2.1 AA). |
+| RNF04 | Must | Performance: Carregamento inicial < 2s, lazy loading de imagens, otimização de bundle e cache adequado. |
+| RNF05 | Should | Escalabilidade: Arquitetura preparada para crescimento com índices de banco otimizados e estrutura modular. |
+| RNF06 | Should | Disponibilidade: Uptime de 99.5% com monitoramento ativo e recuperação automática de falhas. |
+| RNF07 | Must | Compatibilidade: Suporte aos navegadores modernos (Chrome, Firefox, Safari, Edge) nas últimas 2 versões. |
 
-## 3.1.2. Representação dos Requisitos
-
-Nesta seção, é abordada a representação dos Requisitos Funcionais (RFs) por meio de Diagramas de Casos de Uso (UML) para o **Sistema Crowdfunding**. Os diagramas apresentam as interações entre os atores (Visitante, Usuário Autenticado e Provedor de Pagamento) e as principais funcionalidades do sistema, organizadas em três cenários: acesso público, operações de usuário autenticado e apoio a campanhas.
+## Representação dos Requisitos
 
 ---
 
