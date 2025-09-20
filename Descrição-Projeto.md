@@ -1,25 +1,67 @@
 # 2. Descrição Projeto
 
-Este projeto tem como objetivo a criação de uma plataforma web de crowdfunding, cujo objetivo é simplificar a criação e o suporte a projetos através de contribuições financeiras. O aplicativo possibilitará que os usuários se registrem, elaborem campanhas com objetivos definidos e sustentem iniciativas de terceiros, incentivando o financiamento colaborativo de ideias.  O sistema será inteiramente online, com uma interface responsiva, transparente e de fácil acesso, com foco em objetivos educacionais e práticos no âmbito da Engenharia de Software.
+**Linha de Projeto**
 
+Web Apps - Aplicação web completa com frontend e backend integrados.
 
-## 2.1 Problemas a Resolver
-> [!NOTE]  
-> Os principais problemas a serem resolvido são:
-> - Baixa visibilidade de projetos pequenos;
-> - Dificuldade para pessoas sem conhecimento técnico criarem campanhas;
-> - Nenhum controle pessoal sobre as próprias campanhas
-> - Falta de confiança/credibilidade (medo de golpes ou promessas não cumpridas);
-> - Transparência de uso de recursos limitada (como, quando e onde o dinheiro será usado);
+**Tema do Projeto**
 
+Plataforma de crowdfunding que conecta criadores de projetos com potenciais apoiadores, facilitando o financiamento coletivo através de uma interface web intuitiva e segura. A solução permite que usuários registrem campanhas com metas financeiras específicas e que a comunidade contribua financeiramente para projetos de seu interesse.
 
-## Limitações
-> [!IMPORTANT]  
-> Problemas que o projeto não abordará:
-> - Não haverá sistema avançado de gerenciamento financeiro;
-> - Segurança limitada a boas práticas básicas (sem criptografia avançada ou autenticação multifator)
-> - Inicialmente, a aplicação estará disponível somente em português.
-> - Não haverá uma versão para dispositivos móveis disponível.
-> - Sem multimoeda/multipaís (uma única moeda e contexto regulatório local);
+**Propósito e Uso Prático**
 
- 
+A plataforma resolve a necessidade de uma solução acessível para financiamento coletivo, permitindo que:
+
+* Criadores lancem campanhas detalhadas com metas claras e prazos definidos
+* Apoiadores descubram e contribuam para projetos alinhados com seus interesses
+* Comunidade acompanhe o progresso das campanhas e interaja através de comentários
+
+O sistema será utilizado por empreendedores, artistas, desenvolvedores de jogos, criadores de conteúdo e organizações que buscam financiamento alternativo para seus projetos.
+
+**Público-Alvo**
+
+* **Criadores de Projetos:** Empreendedores, artistas, desenvolvedores, organizações sem fins lucrativos
+* **Apoiadores:** Indivíduos interessados em apoiar inovação, arte, tecnologia e causas sociais
+* **Faixa Etária:** 18-55 anos, com conhecimento básico de tecnologia
+* **Perfil:** Usuários com acesso à internet e métodos de pagamento digital
+
+**Problemas a Resolver**
+
+* **Baixa visibilidade:** Projetos pequenos têm dificuldade para alcançar audiência
+* **Barreira técnica:** Criadores sem conhecimento técnico enfrentam dificuldades para criar campanhas
+* **Falta de controle:** Ausência de ferramentas para gerenciar campanhas pessoais
+* **Desconfiança:** Receio de fraudes ou promessas não cumpridas
+* **Transparência limitada:** Falta de clareza sobre uso dos recursos arrecadados
+
+**Diferenciação/Ineditismo**
+
+* **Interface Simplificada:** Design intuitivo que reduz a curva de aprendizado
+* **Integração Nativa:** Autenticação via Clerk e pagamentos via Stripe integrados nativamente
+* **Transparência Total:** Sistema de comentários público e acompanhamento em tempo real
+* **Performance Otimizada:** Arquitetura moderna com foco em velocidade e responsividade
+* **Código Aberto:** Desenvolvimento transparente com documentação completa
+
+**Limitações**
+
+* Sistema de gerenciamento financeiro básico (sem análises avançadas)
+* Segurança limitada a boas práticas padrão (sem autenticação multifator)
+* Disponível inicialmente apenas em português
+* Sem versão mobile nativa (apenas web responsiva)
+* Moeda única (Real brasileiro)
+* Sem suporte internacional inicial
+
+**Normas e Legislações Aplicáveis**
+
+* **LGPD (Lei Geral de Proteção de Dados):** Implementação de políticas de privacidade e controle de dados pessoais
+* **Marco Civil da Internet:** Conformidade com princípios de neutralidade e privacidade
+* **Código de Defesa do Consumidor:** Transparência nas transações financeiras
+* **Regulamentação do Banco Central:** Conformidade com normas de pagamentos eletrônicos
+
+**Métricas de Sucesso**
+
+**Performance:** Tempo de carregamento < 2 segundos
+**Disponibilidade:** Uptime ≥ 99.5%
+**Usabilidade:** Taxa de conclusão de cadastro de campanha ≥ 85%
+**Conversão:** Taxa de conversão visitante → apoiador ≥ 5%
+**Qualidade:** Cobertura de testes ≥ 80%
+**Segurança:** Zero incidentes críticos de segurança
