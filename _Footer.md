@@ -4,42 +4,43 @@
 [Documentação](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/wiki)
 
 ## Referências
-> [1] NODEJS. Documentação. Disponível em: https://nodejs.org/pt. Acesso em: 05 set. 2025.  
+
+#### Frameworks e Bibliotecas
+
+> [1] **Vue.js Documentation.** [[vuejs.org](https://vuejs.org/)](https://vuejs.org/)
 >
-> [2] EXPRESS. Documentação. Disponível em: https://expressjs.com/pt-br/. Acesso em: 05 set. 2025.  
+> [2] **Quasar Framework Documentation.** [[quasar.dev](https://quasar.dev/)](https://quasar.dev/)
 >
-> [3] QUASAR FRAMEWORK. Documentação. Disponível em: https://quasar.dev/. Acesso em: 05 set. 2025.  
+> [3] **Express.js Documentation.** [[expressjs.com](https://expressjs.com/)](https://expressjs.com/)
 >
-> [4] VUE.JS. Documentação. Disponível em: https://vuejs.org/. Acesso em: 05 set. 2025.  
+> [4] **Prisma Documentation.** [[prisma.io/docs](https://www.prisma.io/docs)](https://www.prisma.io/docs)
 >
-> [5] POSTGRESQL. Documentação. Disponível em: https://www.postgresql.org/. Acesso em: 05 set. 2025.  
+> [5] **Stripe API Documentation.** [[stripe.com/docs/api](https://stripe.com/docs/api)](https://stripe.com/docs/api)
 >
-> [6] PRISMA ORM. Documentação. Disponível em: https://www.prisma.io/docs. Acesso em: 05 set. 2025.  
+> [6] **Clerk Documentation.** [[clerk.com/docs](https://clerk.com/docs)](https://clerk.com/docs)
+
+#### Padrões e Boas Práticas
+
+> [7] **OWASP Top 10 (2021).** [[owasp.org/Top10](https://owasp.org/Top10/)](https://owasp.org/Top10/)
 >
-> [7] JWT. Introdução. Disponível em: https://jwt.io/introduction. Acesso em: 05 set. 2025.  
+> [8] **REST API Design Guidelines (Microsoft, 2023).**
 >
-> [8] BCRYPTJS. Repositório. Disponível em: https://github.com/kelektiv/node.bcrypt.js. Acesso em: 05 set. 2025.  
+> [9] **Vue.js Style Guide.** [[vuejs.org/style-guide](https://vuejs.org/style-guide/)](https://vuejs.org/style-guide/)
 >
-> [9] MERCADO PAGO. Documentação. Disponível em: https://www.mercadopago.com.br/developers/pt/docs. Acesso em: 05 set. 2025.  
+> [10] **Node.js Best Practices (Goldbergyoni, 2023).** [[github.com/goldbergyoni/nodebestpractices](https://github.com/goldbergyoni/nodebestpractices)](https://github.com/goldbergyoni/nodebestpractices)
+
+#### Regulamentações
+
+> [11] **Lei Geral de Proteção de Dados (LGPD).** Lei nº 13.709/2018
 >
-> [10] AXIOS. Documentação. Disponível em: https://axios-http.com/ptbr/docs/intro. Acesso em: 05 set. 2025.  
+> [12] **Marco Civil da Internet.** Lei nº 12.965/2014
 >
-> [11] VUE ROUTER. Documentação. Disponível em: https://router.vuejs.org/. Acesso em: 05 set. 2025.  
+> [13] **Código de Defesa do Consumidor.** Lei nº 8.078/1990
 >
-> [12] GIT. Documentação. Disponível em: https://git-scm.com/doc. Acesso em: 05 set. 2025.  
+> [14] **Regulamentação PCI DSS.** PCI Security Standards Council
+
+#### Artigos e Estudos
+
+> [15] Agrawal, A.; Catalini, C.; Goldfarb, A. **“Crowdfunding: Geography, Social Networks, and the Timing of Investment Decisions.”** *Journal of Economics & Management Strategy*, 2015.
 >
-> [13] GITHUB. Documentação. Disponível em: https://docs.github.com/pt. Acesso em: 05 set. 2025.  
->
-> [14] ESLINT. Documentação. Disponível em: https://eslint.org/docs/latest/. Acesso em: 05 set. 2025.  
->
-> [15] PRETTIER. Documentação. Disponível em: https://prettier.io/docs/. Acesso em: 05 set. 2025.  
->
-> [16] POSTMAN. Documentação. Disponível em: https://learning.postman.com/docs. Acesso em: 05 set. 2025.  
->
-> [17] TYPESCRIPT. Documentação. Disponível em: https://www.typescriptlang.org/. Acesso em: 05 set. 2025.  
->
-> [18] CLERK (Vue). Quickstart. Disponível em: https://clerk.com/docs/quickstarts/vue. Acesso em: 05 set. 2025.  
->
-> [19] CLERK (Express). Quickstart / SDK. Disponível em: https://clerk.com/docs/quickstarts/express. Acesso em: 05 set. 2025.  
->
-> [20] SUPABASE (PostgreSQL). Visão geral do banco de dados. Disponível em: https://supabase.com/docs/guides/database/overview. Acesso em: 05 set. 2025.
+> [16] Belleflamme, P.; Lambert, T.; Schwienbacher, A. **“The Economics of Crowdfunding Platforms.”** *Information Economics and Policy*, 2014.
