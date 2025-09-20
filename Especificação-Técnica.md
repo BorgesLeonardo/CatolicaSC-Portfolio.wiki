@@ -123,10 +123,10 @@ Após autenticado pelo **Clerk**, o usuário controla o ciclo de vida de suas ca
 </p>
 <p align="center"><em>Figura 3: Caso de Uso do Apoio a Campanhas no Sistema Crowdfunding</em></p>
 
-Na **Figura 3** é apresentado o fluxo completo quando um **Usuário Autenticado** (sessão **Clerk** válida) decide contribuir financeiramente para uma campanha. A **persistência** é feita no **PostgreSQL (Supabase)**.
+Na **Figura 3** é apresentado o fluxo completo quando um **Usuário Autenticado** (sessão **Clerk** válida) decide contribuir financeiramente para uma campanha. A **persistência** é feita no **PostgreSQL**.
 
 - **Apoiar campanha:** recebe o valor, valida prazo/status e inicia registro e **abertura do Checkout/Payment Link**.
-- **Registrar apoio:** persiste contribuição (usuário, campanha, valor, status) no **Supabase/PostgreSQL**.
+- **Registrar apoio:** persiste contribuição (usuário, campanha, valor, status) no **PostgreSQL**.
 - **Iniciar Checkout/Payment Link:** integra **Stripe** para criar/abrir o link de pagamento (**Checkout/Payment Link**) e concluir o pagamento.
 
 **Relações**
@@ -146,7 +146,7 @@ Com esses três diagramas, temos uma visão completa dos Requisitos Funcionais d
 
 # 2.2. Considerações de Design
 
-Nesta seção, são exploradas as considerações técnicas e práticas que guiarão o desenvolvimento. O banco de dados será **PostgreSQL em nuvem (Supabase)** e a autenticação/gestão de contas será feita pelo **Clerk**.
+Nesta seção, são exploradas as considerações técnicas e práticas que guiarão o desenvolvimento. O banco de dados será **PostgreSQL** e a autenticação/gestão de contas será feita pelo **Clerk**.
 
 ## 2.2.1. Visão Inicial da Arquitetura
 
@@ -158,7 +158,7 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 
 - **Camada de Interface Gráfica (Frontend):** SPA com **Quasar (Vue 3)** e **Clerk (Vue SDK)** para registro/login/conta e guards de rotas.
 - **Camada de Serviço (Backend):** **Node.js + Express**, valida **token/JWT do Clerk** em rotas privadas, implementa regras de negócio, integra **Stripe** e acessa o banco via **Prisma**.
-- **Camada de Acesso aos Dados (Persistência):** **PostgreSQL (Supabase)** para armazenamento persistente (usuários, campanhas, apoios, comentários) com integridade e performance.
+- **Camada de Acesso aos Dados (Persistência):** **PostgreSQL** para armazenamento persistente (usuários, campanhas, apoios, comentários) com integridade e performance.
 
 ## 2.2.2. Padrões de Arquitetura
 
@@ -183,7 +183,7 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 
 - **Frontend Web:** Quasar/Vue + Clerk (UI e sessão);
 - **API Backend:** Express + Prisma, validação de token do Clerk;
-- **PostgreSQL (Supabase):** persistência;
+- **PostgreSQL:** persistência;
 - **Gateway de Pagamento/Email:** serviços externos já previstos.
 
 <p align="center">
@@ -206,7 +206,7 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 - **Quasar Framework (Vue.js):** UI moderna e responsiva.
 - **Clerk (Vue SDK):** Autenticação e gerenciamento de usuários no frontend (sign-in/sign-up/conta) e sessão.
 - **Node.js + Express:** API RESTful para usuários/campanhas/apoios/comentários, com **validação de token do Clerk** nas rotas privadas.
-- **PostgreSQL (Supabase):** Banco relacional gerenciado em nuvem.
+- **PostgreSQL:** Banco relacional gerenciado em nuvem.
 - **Prisma ORM:** Acesso ao PostgreSQL (Supabase) com segurança e produtividade.
 - **JWT (JSON Web Token):** Tokens emitidos/geridos pelo **Clerk** para autenticação e controle de sessão.
 - **Stripe SDK/API:** Integração de pagamentos (**Checkout/Payment Links**).
@@ -223,7 +223,7 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 
 **Autenticação Segura:** Realizada pelo **Clerk** (Vue/SDK). O backend **não armazena senhas** e **valida o token/JWT do Clerk** em todas as rotas privadas, garantindo acesso seguro às funcionalidades.  
 **Pagamento Seguro:** Integração com **Stripe** para **Checkout/Payment Links** e conclusão das doações; dados sensíveis de pagamento permanecem no provedor.  
-**Persistência em Nuvem:** **Supabase (PostgreSQL)** com conexão segura e políticas de acesso adequadas; apenas dados mínimos de perfil são sincronizados/localizados para relacionamentos internos.
+**Persistência em Nuvem:** **PostgreSQL** com conexão segura e políticas de acesso adequadas; apenas dados mínimos de perfil são sincronizados/localizados para relacionamentos internos.
 
 ---
 
@@ -235,13 +235,9 @@ Esta seção define o plano de testes para garantir que todos os requisitos func
 
 - **Nível de testes**
   - **Unitário**: validar funções e métodos isoladamente.
-  - **Integração**: verificar a comunicação entre Backend (API) e **Supabase/PostgreSQL**; entre Backend e **Clerk** (validação de token); **entre Backend e Stripe (Checkout/Payment Links)**; entre Frontend e Backend.
+  - **Integração**: verificar a comunicação entre Backend (API) e **PostgreSQL**; entre Backend e **Clerk** (validação de token); **entre Backend e Stripe (Checkout/Payment Links)**; entre Frontend e Backend.
   - **Sistema**: testar o fluxo completo da aplicação em ambiente de homologação.
   - **Aceitação**: testes orientados a requisitos (RF01–RF11) com cenários reais de uso.
-
-- **Abordagem**
-  - TDD para camadas críticas do Backend (incluindo middleware de validação do token do **Clerk**).
-  - BDD para fluxos de negócio principais.
 
 ### 2.5.2. Ferramentas
 
