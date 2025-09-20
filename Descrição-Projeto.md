@@ -1,4 +1,4 @@
-# Descrição Projeto
+# 2. Descrição Projeto
 
 Este projeto tem como objetivo a criação de uma plataforma web de crowdfunding, cujo objetivo é simplificar a criação e o suporte a projetos através de contribuições financeiras. O aplicativo possibilitará que os usuários se registrem, elaborem campanhas com objetivos definidos e sustentem iniciativas de terceiros, incentivando o financiamento colaborativo de ideias.  O sistema será inteiramente online, com uma interface responsiva, transparente e de fácil acesso, com foco em objetivos educacionais e práticos no âmbito da Engenharia de Software.
 
