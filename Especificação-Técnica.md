@@ -1,4 +1,4 @@
-# 2. Especificação Técnica
+# 3. Especificação Técnica
 
 Esta aplicação seguirá uma **arquitetura monolítica**, usando **Node.js (Express)** no backend, **Quasar Framework (Vue 3)** no frontend e **PostgreSQL** como banco de dados relacional.  
 
@@ -9,11 +9,11 @@ O **Quasar** foi escolhido por sua competência em criar interfaces responsivas 
 
 ---
 
-# 2.1. Requisitos de Software
+# 3.1. Requisitos de Software
 
 A seção de Requisitos de Software apresenta os componentes funcionais e não funcionais do software. Esses requisitos são fundamentais para assegurar que o aplicativo satisfaça as demandas dos usuários.
 
-## 2.1.1. Lista de Requisitos
+## 3.1.1. Lista de Requisitos
 
 ### Requisitos Funcionais (RF)
 
@@ -55,7 +55,7 @@ A seção de Requisitos de Software apresenta os componentes funcionais e não f
 >
 > **Documentação do código (RNF07):** O projeto deve conter documentação básica, incluindo comentários explicativos no código-fonte e um arquivo README com instruções de instalação e uso.
 
-## 2.1.2. Representação dos Requisitos
+## 3.1.2. Representação dos Requisitos
 
 Nesta seção, é abordada a representação dos Requisitos Funcionais (RFs) por meio de Diagramas de Casos de Uso (UML) para o **Sistema Crowdfunding**. Os diagramas apresentam as interações entre os atores (Visitante, Usuário Autenticado e Provedor de Pagamento) e as principais funcionalidades do sistema, organizadas em três cenários: acesso público, operações de usuário autenticado e apoio a campanhas.
 
@@ -144,11 +144,11 @@ Com esses três diagramas, temos uma visão completa dos Requisitos Funcionais d
 
 ---
 
-# 2.2. Considerações de Design
+# 3.2. Considerações de Design
 
 Nesta seção, são exploradas as considerações técnicas e práticas que guiarão o desenvolvimento. O banco de dados será **PostgreSQL** e a autenticação/gestão de contas será feita pelo **Clerk**.
 
-## 2.2.1. Visão Inicial da Arquitetura
+## 3.2.1. Visão Inicial da Arquitetura
 
 <p align="center">
   <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/Arquitetura.png?raw=true" 
@@ -160,7 +160,7 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 - **Camada de Serviço (Backend):** **Node.js + Express**, valida **token/JWT do Clerk** em rotas privadas, implementa regras de negócio, integra **Stripe** e acessa o banco via **Prisma**.
 - **Camada de Acesso aos Dados (Persistência):** **PostgreSQL** para armazenamento persistente (usuários, campanhas, apoios, comentários) com integridade e performance.
 
-## 2.2.2. Padrões de Arquitetura
+## 3.2.2. Padrões de Arquitetura
 
 - **RESTful APIs**
 - **Aplicação Monolítica**
@@ -168,7 +168,7 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 - **Autenticação baseada em Token (JWT do Clerk)**
 - **Separação de Responsabilidades (MVC)**
 
-## 2.2.3. Modelos C4
+## 3.2.3. Modelos C4
 
 **Contexto (Nível 1):** incluir **Clerk** como provedor de identidade (autenticação/conta) e **Supabase** como banco PostgreSQL gerenciado. 
 
@@ -194,14 +194,14 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 
 ---
 
-# 2.3. Stack Tecnológica
+# 3.3. Stack Tecnológica
 
-## 2.3.1. Linguagens de Programação
+## 3.3.1. Linguagens de Programação
 
 - **JavaScript:** Backend com Node.js (regras e integrações).
 - **TypeScript:** Frontend com Quasar (Vue 3), tipagem estática e escalabilidade.
 
-## 2.3.2. Frameworks e Bibliotecas
+## 3.3.2. Frameworks e Bibliotecas
 
 - **Quasar Framework (Vue.js):** UI moderna e responsiva.
 - **Clerk (Vue SDK):** Autenticação e gerenciamento de usuários no frontend (sign-in/sign-up/conta) e sessão.
@@ -213,13 +213,13 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 - **Axios:** Comunicação HTTP entre Quasar e backend.
 - **Vue Router:** Navegação e rotas protegidas para usuários autenticados.
 
-## 2.3.3. Ferramentas de Desenvolvimento e Gestão de Projetos
+## 3.3.3. Ferramentas de Desenvolvimento e Gestão de Projetos
 
 **Git**, **GitHub** (Issues/Actions/Projects), **ESLint + Prettier**, **Postman**, **GitHub Projects** (gestão de tarefas), **SonarQube** (qualidade/cobertura).
 
 ---
 
-# 2.4. Considerações de Segurança
+# 3.4. Considerações de Segurança
 
 **Autenticação Segura:** Realizada pelo **Clerk** (Vue/SDK). O backend **não armazena senhas** e **valida o token/JWT do Clerk** em todas as rotas privadas, garantindo acesso seguro às funcionalidades.  
 **Pagamento Seguro:** Integração com **Stripe** para **Checkout/Payment Links** e conclusão das doações; dados sensíveis de pagamento permanecem no provedor.  
@@ -227,11 +227,11 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 
 ---
 
-## 2.5. Testes
+## 3.5. Testes
 
 Esta seção define o plano de testes para garantir que todos os requisitos funcionais e não-funcionais sejam atendidos, bem como para validar a estabilidade, usabilidade e segurança da aplicação.
 
-### 2.5.1. Estratégia de Testes
+### 3.5.1. Estratégia de Testes
 
 - **Nível de testes**
   - **Unitário**: validar funções e métodos isoladamente.
@@ -239,7 +239,7 @@ Esta seção define o plano de testes para garantir que todos os requisitos func
   - **Sistema**: testar o fluxo completo da aplicação em ambiente de homologação.
   - **Aceitação**: testes orientados a requisitos (RF01–RF11) com cenários reais de uso.
 
-### 2.5.2. Ferramentas
+### 3.5.2. Ferramentas
 
 | Tipo                | Ferramenta        | Descrição                                           |
 |---------------------|-------------------|-----------------------------------------------------|
@@ -248,7 +248,7 @@ Esta seção define o plano de testes para garantir que todos os requisitos func
 | Cobertura           | SonarQube         | Relatórios de qualidade e cobertura de código       |
 | Relatórios de defeitos | GitHub Issues + Allure | Gestão de bugs e dashboards de resultados     |
 
-### 2.5.5. Critérios de Entrada e Saída
+### 3.5.5. Critérios de Entrada e Saída
 
 - **Entrada**
   - Todo o código está mergido em `develop` e build passa em CI.
@@ -258,7 +258,7 @@ Esta seção define o plano de testes para garantir que todos os requisitos func
   - Nenhum bug crítico ou major aberto.
   - Relatório de cobertura e de defeitos gerado e aprovado pelo time.
 
-### 2.5.6. Métricas e Relatórios
+### 3.5.6. Métricas e Relatórios
 
 - **Cobertura de código**: objetivo ≥ 80% no SonarQube.
 - **Taxa de sucesso de testes E2E**: ≥ 90% em fluxo principal.
