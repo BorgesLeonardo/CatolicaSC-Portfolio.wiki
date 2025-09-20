@@ -248,7 +248,7 @@ Esta seção define o plano de testes para garantir que todos os requisitos func
 | Cobertura           | SonarQube         | Relatórios de qualidade e cobertura de código       |
 | Relatórios de defeitos | GitHub Issues + Allure | Gestão de bugs e dashboards de resultados     |
 
-### 3.5.5. Critérios de Entrada e Saída
+### 3.5.3. Critérios de Entrada e Saída
 
 - **Entrada**
   - Todo o código está mergido em `develop` e build passa em CI.
@@ -258,7 +258,7 @@ Esta seção define o plano de testes para garantir que todos os requisitos func
   - Nenhum bug crítico ou major aberto.
   - Relatório de cobertura e de defeitos gerado e aprovado pelo time.
 
-### 3.5.6. Métricas e Relatórios
+### 3.5.4. Métricas e Relatórios
 
 - **Cobertura de código**: objetivo ≥ 80% no SonarQube.
 - **Taxa de sucesso de testes E2E**: ≥ 90% em fluxo principal.
