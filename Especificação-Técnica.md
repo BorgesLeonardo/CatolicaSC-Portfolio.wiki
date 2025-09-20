@@ -36,6 +36,7 @@ A seção de Requisitos de Software apresenta os componentes funcionais e não f
 | RF11 | Could | Sistema de comentários: Comentários públicos em campanhas para usuários autenticados com moderação básica. |
 | RF12 | Could | Categorização: Sistema de categorias para organização e filtragem de campanhas. |
 
+
 ### Requisitos Não-Funcionais (RNF)
 
 | Código | Prioridade | Requisito Não-Funcional |
@@ -135,11 +136,52 @@ Com esses três diagramas, temos uma visão completa dos Requisitos Funcionais d
 
 ---
 
+## Aderência aos Requisitos da Linha de Projeto
+
+### Web Apps Critérios Obrigatórios Atendidos:
+
+* Interface web responsiva (Quasar Framework)
+* Backend com API RESTful (Node.js + Express)
+* Banco de dados relacional (PostgreSQL)
+* Autenticação e autorização (Clerk + JWT)
+* Integração com serviços externos (Stripe)
+* Testes automatizados (Jest + Vitest)
+* Deploy automatizado (CI/CD via GitHub Actions)
+
+---
+
 # 3.2. Considerações de Design
 
 Nesta seção, são exploradas as considerações técnicas e práticas que guiarão o desenvolvimento. O banco de dados será **PostgreSQL** e a autenticação/gestão de contas será feita pelo **Clerk**.
 
 ## 3.2.1. Visão Inicial da Arquitetura
+
+### 3.2. Considerações de Design
+
+#### Visão Inicial da Arquitetura
+
+A aplicação segue arquitetura em três camadas:
+
+##### Camada de Apresentação (Frontend)
+
+* Single Page Application (SPA) com Quasar Framework (Vue.js 3)
+* Gerenciamento de estado com Pinia
+* Autenticação integrada via Clerk Vue SDK
+* Design system responsivo com componentes reutilizáveis
+
+##### Camada de Aplicação (Backend)
+
+* API RESTful com Node.js e Express
+* Middleware de autenticação com validação JWT
+* Integração com Stripe para pagamentos
+* Validação de dados com Zod
+
+##### Camada de Dados (Persistência)
+
+* PostgreSQL como banco principal
+* ORM Prisma para modelagem e queries
+* Índices otimizados para performance
+* Migrations controladas e versionadas
 
 <p align="center">
   <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/Arquitetura.png?raw=true" 
@@ -147,35 +189,31 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 </p>
 <p align="center"><em>Figura 4: Visão Arquitetura Simples</em></p>
 
-- **Camada de Interface Gráfica (Frontend):** SPA com **Quasar (Vue 3)** e **Clerk (Vue SDK)** para registro/login/conta e guards de rotas.
-- **Camada de Serviço (Backend):** **Node.js + Express**, valida **token/JWT do Clerk** em rotas privadas, implementa regras de negócio, integra **Stripe** e acessa o banco via **Prisma**.
-- **Camada de Acesso aos Dados (Persistência):** **PostgreSQL** para armazenamento persistente (usuários, campanhas, apoios, comentários) com integridade e performance.
+#### Padrões de Arquitetura
 
-## 3.2.2. Padrões de Arquitetura
+* **RESTful API:** Endpoints padronizados com verbos HTTP semânticos
+* **MVC (Model-View-Controller):** Separação clara de responsabilidades
+* **Repository Pattern:** Abstração da camada de dados
+* **Middleware Pattern:** Processamento de requisições em pipeline
+* **Component-Based Architecture:** Interface modular e reutilizável
+* **Service Layer:** Lógica de negócio centralizada
 
-- **RESTful APIs**
-- **Aplicação Monolítica**
-- **Single Page Application (SPA)**
-- **Autenticação baseada em Token (JWT do Clerk)**
-- **Separação de Responsabilidades (MVC)**
+#### Modelos C4
 
-## 3.2.3. Modelos C4
-
-**Contexto (Nível 1):** incluir **Clerk** como provedor de identidade (autenticação/conta) e **Supabase** como banco PostgreSQL gerenciado. 
-
+* **Nível 1 — Contexto:** Sistema de crowdfunding conectando usuários, integrando Clerk (autenticação), Stripe (pagamentos) e banco de dados (PostgreSQL).
+ 
 <p align="center">
   <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/Contexto.png?raw=true" 
    alt="Figura 5: Diagrama de Contexto da Plataforma de Crowdfunding" width="600">
 </p>
 <p align="center"><em>Figura 5: Diagrama de Contexto da Plataforma de Crowdfunding</em></p>
 
- 
-**Contêineres (Nível 2):**
+ **Nível 2 — Contêineres:**
 
-- **Frontend Web:** Quasar/Vue + Clerk (UI e sessão);
-- **API Backend:** Express + Prisma, validação de token do Clerk;
-- **PostgreSQL:** persistência;
-- **Gateway de Pagamento/Email:** serviços externos já previstos.
+  * **Frontend Web:** Quasar/Vue + Clerk SDK
+  * **API Backend:** Express + Prisma + validação JWT
+  * **Banco PostgreSQL:** banco de dados relacional
+  * **Serviços Externos:** Stripe + Clerk + Email
 
 <p align="center">
   <img src="https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/Conteineres.png?raw=true" 
@@ -185,75 +223,318 @@ Nesta seção, são exploradas as considerações técnicas e práticas que guia
 
 ---
 
-# 3.3. Stack Tecnológica
+### Mockups das Telas Principais
 
-## 3.3.1. Linguagens de Programação
+#### Tela Inicial
 
-- **JavaScript:** Backend com Node.js (regras e integrações).
-- **TypeScript:** Frontend com Quasar (Vue 3), tipagem estática e escalabilidade.
+* Hero section com call-to-action
+* Grid de campanhas em destaque
+* Seção “Como funciona” com passos ilustrados
+* Estatísticas da plataforma em tempo real
 
-## 3.3.2. Frameworks e Bibliotecas
+#### Lista de Campanhas
 
-- **Quasar Framework (Vue.js):** UI moderna e responsiva.
-- **Clerk (Vue SDK):** Autenticação e gerenciamento de usuários no frontend (sign-in/sign-up/conta) e sessão.
-- **Node.js + Express:** API RESTful para usuários/campanhas/apoios/comentários, com **validação de token do Clerk** nas rotas privadas.
-- **PostgreSQL:** Banco relacional gerenciado em nuvem.
-- **Prisma ORM:** Acesso ao PostgreSQL (Supabase) com segurança e produtividade.
-- **JWT (JSON Web Token):** Tokens emitidos/geridos pelo **Clerk** para autenticação e controle de sessão.
-- **Stripe SDK/API:** Integração de pagamentos (**Checkout/Payment Links**).
-- **Axios:** Comunicação HTTP entre Quasar e backend.
-- **Vue Router:** Navegação e rotas protegidas para usuários autenticados.
+* Grid responsivo com filtros por categoria
+* Busca textual avançada
+* Ordenação por relevância, data, progresso
+* Paginação otimizada
 
-## 3.3.3. Ferramentas de Desenvolvimento e Gestão de Projetos
+#### Detalhes da Campanha
 
-**Git**, **GitHub** (Issues/Actions/Projects), **ESLint + Prettier**, **Postman**, **GitHub Projects** (gestão de tarefas), **SonarQube** (qualidade/cobertura).
+* Layout em duas colunas (desktop) / stack (mobile)
+* Galeria de imagens com zoom
+* Barra de progresso animada
+* Seção de comentários interativa
+* Call-to-action destacado para apoio
+
+#### Dashboard do Usuário
+
+* Visão geral com cards de estatísticas
+* Lista de campanhas criadas com status
+* Histórico de apoios realizados
+* Gráficos de performance (quando aplicável)
+
+### Decisões e Alternativas Consideradas
+
+#### Frontend Framework
+
+* **Escolhido:** Quasar (Vue.js) — Componentes prontos, performance, comunidade ativa
+* **Alternativas:** React + Material-UI; Angular + Angular Material
+* **Justificativa:** Produtividade de desenvolvimento e qualidade visual
+
+#### Backend Framework
+
+* **Escolhido:** Node.js + Express — Ecossistema JavaScript unificado, performance adequada
+* **Alternativas:** Python + FastAPI; Java + Spring Boot
+* **Justificativa:** Consistência tecnológica e time-to-market
+
+#### Banco de Dados
+
+* **Escolhido:** PostgreSQL — ACID, performance, recursos avançados
+* **Alternativas:** MySQL; MongoDB
+* **Justificativa:** Consistência transacional crítica para pagamentos
+
+#### Autenticação
+
+* **Escolhido:** Clerk — Solução completa, segura, fácil integração
+* **Alternativas:** Auth0; Firebase Auth; implementação própria
+* **Justificativa:** Foco no core business, segurança garantida
+
+### Critérios de Escalabilidade, Resiliência e Segurança
+
+#### Escalabilidade
+
+* Arquitetura stateless permitindo scaling horizontal
+* Índices de banco otimizados para queries frequentes
+* CDN para assets estáticos
+* Lazy loading e paginação para grandes datasets
+
+#### Resiliência
+
+* Tratamento de erros padronizado com códigos HTTP apropriados
+* Retry logic para integrações externas
+* Graceful degradation para funcionalidades não críticas
+* Monitoring e alertas automatizados
+
+#### Segurança
+
+* Validação rigorosa de inputs (sanitização + validação)
+* Rate limiting para prevenção de ataques
+* HTTPS obrigatório em produção
+* Secrets management adequado
+* Logs de auditoria para ações críticas
 
 ---
 
-# 3.4. Considerações de Segurança
+### 3.3. Stack Tecnológica
 
-**Autenticação Segura:** Realizada pelo **Clerk** (Vue/SDK). O backend **não armazena senhas** e **valida o token/JWT do Clerk** em todas as rotas privadas, garantindo acesso seguro às funcionalidades.  
-**Pagamento Seguro:** Integração com **Stripe** para **Checkout/Payment Links** e conclusão das doações; dados sensíveis de pagamento permanecem no provedor.  
-**Persistência em Nuvem:** **PostgreSQL** com conexão segura e políticas de acesso adequadas; apenas dados mínimos de perfil são sincronizados/localizados para relacionamentos internos.
+#### Linguagens de Programação
+
+* **TypeScript:** Linguagem principal para frontend, oferecendo tipagem estática, melhor tooling e redução de bugs em runtime.
+* **JavaScript (Node.js):** Backend com runtime otimizado, vasto ecossistema de packages e performance adequada para I/O intensivo.
+
+#### Frameworks e Bibliotecas
+
+**Frontend**
+
+* **Quasar Framework 2.16+** — Framework Vue.js com componentes Material Design, build otimizado e suporte PWA
+* **Vue.js 3.4+** — Framework reativo com Composition API, performance superior e TypeScript nativo
+* **Pinia 3.0+** — Store management moderno, type-safe e com DevTools integrado
+* **Vue Router 4.0+** — Roteamento SPA com guards, lazy loading e meta fields
+* **Clerk Vue SDK 1.13+** — Autenticação completa com UI components e session management
+* **Axios 1.11+** — Cliente HTTP com interceptors, retry logic e TypeScript support
+
+**Backend**
+
+* **Node.js 20+ LTS** — Runtime JavaScript com performance otimizada e security patches
+* **Express 4.18+** — Framework web minimalista, extensível e com vasto ecossistema
+* **Prisma 5.7+** — ORM type-safe com schema-first approach e migrations automatizadas
+* **Clerk Express 1.0+** — Middleware de autenticação com validação JWT automática
+* **Stripe SDK 18.5+** — Integração oficial com Stripe para pagamentos seguros
+* **Zod 3.22+** — Validação de schemas com TypeScript inference automático
+
+#### Ferramentas de Desenvolvimento e Gestão
+
+**Desenvolvimento**
+
+* **Visual Studio Code** — IDE com extensões específicas para Vue, TypeScript e Prisma
+* **Vite** — Build tool com HMR ultra-rápido e otimizações automáticas
+* **ESLint + Prettier** — Linting e formatação de código padronizada
+* **TypeScript Compiler** — Type checking e transpilação
+
+**Testes**
+
+* **Jest 30.1+** — Framework de testes para backend com coverage reporting
+* **Vitest 1.0+** — Test runner para frontend com compatibilidade Vite
+* **Supertest 7.1+** — Testes de API com assertions HTTP
+* **Vue Test Utils 2.4+** — Utilitários para testes de componentes Vue
+
+**DevOps e Monitoramento**
+
+* **Git + GitHub** — Controle de versão com GitHub Flow
+* **GitHub Actions** — CI/CD automatizado com deploy contínuo
+* **SonarQube** — Análise de qualidade e cobertura de código
+* **Postman** — Documentação e testes manuais de API
+
+#### Licenciamento
+
+**Dependências Principais**
+
+* **MIT License:** Vue.js, Quasar, Express, Prisma, Jest, Axios
+* **Apache 2.0:** TypeScript, ESLint
+* **ISC License:** Pacotes diversos do ecossistema Node.js
+* **Proprietário:** Clerk (SaaS), Stripe (SaaS), PostgreSQL (SaaS com tier gratuito)
+
+**Projeto**
+
+* **MIT License:** Código-fonte disponível publicamente no GitHub
 
 ---
 
-## 3.5. Testes
+### 3.4. Considerações de Segurança
 
-Esta seção define o plano de testes para garantir que todos os requisitos funcionais e não-funcionais sejam atendidos, bem como para validar a estabilidade, usabilidade e segurança da aplicação.
+#### Riscos Identificados
 
-### 3.5.1. Estratégia de Testes
+**Críticos**
 
-- **Nível de testes**
-  - **Unitário**: validar funções e métodos isoladamente.
-  - **Integração**: verificar a comunicação entre Backend (API) e **PostgreSQL**; entre Backend e **Clerk** (validação de token); **entre Backend e Stripe (Checkout/Payment Links)**; entre Frontend e Backend.
-  - **Sistema**: testar o fluxo completo da aplicação em ambiente de homologação.
-  - **Aceitação**: testes orientados a requisitos (RF01–RF11) com cenários reais de uso.
+* Injeção SQL: Queries maliciosas via inputs não sanitizados
+* Cross-Site Scripting (XSS): Execução de scripts maliciosos no browser
+* Vazamento de dados: Exposição de informações pessoais ou financeiras
+* Falhas de autenticação: Bypass de controles de acesso
 
-### 3.5.2. Ferramentas
+**Altos**
 
-| Tipo                | Ferramenta        | Descrição                                           |
-|---------------------|-------------------|-----------------------------------------------------|
-| Unitário (JS/TS)    | Jest + Supertest  | Cobertura de funções, validação de endpoints API    |
-| Integração          | Jest + Supertest  | Testes de rotas, middleware e acesso a banco        |
-| Cobertura           | SonarQube         | Relatórios de qualidade e cobertura de código       |
-| Relatórios de defeitos | GitHub Issues + Allure | Gestão de bugs e dashboards de resultados     |
+* Cross-Site Request Forgery (CSRF): Ações não autorizadas em nome do usuário
+* Ataques de força bruta: Tentativas massivas de login
+* Man-in-the-Middle: Interceptação de comunicações
+* Denial of Service (DoS): Sobrecarga intencional do sistema
 
-### 3.5.3. Critérios de Entrada e Saída
+**Médios**
 
-- **Entrada**
-  - Todo o código está mergido em `develop` e build passa em CI.
-  - Cobertura mínima de 80% no SonarQube.
+* Exposição de informações: Logs com dados sensíveis
+* Configurações inseguras: Defaults de segurança inadequados
+* Dependências vulneráveis: Packages com falhas conhecidas
 
-- **Saída**
-  - Nenhum bug crítico ou major aberto.
-  - Relatório de cobertura e de defeitos gerado e aprovado pelo time.
+#### Medidas de Mitigação
 
-### 3.5.4. Métricas e Relatórios
+**Prevenção de Injeção**
 
-- **Cobertura de código**: objetivo ≥ 80% no SonarQube.
-- **Taxa de sucesso de testes E2E**: ≥ 90% em fluxo principal.
-- **Defeitos por severidade**:
-  - _Critical_: 0 abertos no momento de release.
-  - _Major_: ≤ 2 bloqueadores.
-  - _Minor_: ≤ 5 pendentes.
+* **Prisma ORM:** Queries parametrizadas automáticas
+* **Zod Validation:** Sanitização e validação rigorosa de inputs
+* **Prepared Statements:** Separação entre código e dados
+
+**Proteção XSS**
+
+* **Content Security Policy (CSP):** Headers restritivos para scripts
+* **Sanitização HTML:** Escape de caracteres especiais em outputs
+* **Vue.js:** Template engine com escape automático
+
+**Segurança de Autenticação**
+
+* **Clerk Integration:** Provedor especializado em auth security
+* **JWT Validation:** Verificação de assinaturas e expiração
+* **HTTPS Enforcement:** Criptografia em trânsito obrigatória
+* **Secure Cookies:** Flags HttpOnly e Secure ativadas
+
+**Proteção contra ataques**
+
+* **Rate Limiting:** Throttling de requests por IP/usuário
+* **CORS Configuration:** Whitelist de origens permitidas
+* **Input Size Limits:** Prevenção de payloads excessivos
+* **Error Handling:** Mensagens genéricas sem exposição de stack traces
+
+#### Normas e Boas Práticas Seguidas
+
+**OWASP Top 10 (2021)**
+
+* **A01 — Broken Access Control:** Controle via JWT + Clerk
+* **A02 — Cryptographic Failures:** HTTPS + hashing adequado
+* **A03 — Injection:** Prisma ORM + validação Zod
+* **A04 — Insecure Design:** Security by design desde a arquitetura
+* **A05 — Security Misconfiguration:** Configurações padronizadas
+* **A06 — Vulnerable Components:** Dependabot + audits regulares
+* **A07 — Authentication Failures:** Clerk + validação JWT
+* **A08 — Software Integrity Failures:** Package lock files + checksums
+* **A09 — Logging Failures:** Structured logging sem dados sensíveis
+* **A10 — Server-Side Request Forgery:** Validação de URLs externas
+
+**ISO/IEC 27001 — Princípios**
+
+* **Confidencialidade:** Criptografia de dados sensíveis
+* **Integridade:** Checksums e validações de consistência
+* **Disponibilidade:** Monitoring e recovery procedures
+
+#### Responsabilidade Ética
+
+**Transparência**
+
+* Política de privacidade clara e acessível
+* Termos de uso em linguagem simples
+* Comunicação proativa sobre uso de dados
+
+**Consentimento**
+
+* Opt-in explícito para coleta de dados
+* Granularidade de permissões
+* Direito de revogação facilitado
+
+**Minimização**
+
+* Coleta apenas de dados necessários
+* Retenção limitada por tempo definido
+* Pseudonimização quando possível
+
+---
+
+### 3.5. Conformidade e Normas Aplicáveis
+
+#### LGPD — Lei Geral de Proteção de Dados
+
+**Coleta Minimizada**
+
+* Apenas dados essenciais: nome, e-mail, dados de campanha
+* Evitar dados sensíveis desnecessários
+* Justificativa clara para cada campo coletado
+
+**Consentimento Explícito**
+
+* Checkbox específico para termos de privacidade
+* Linguagem clara e não ambígua
+* Possibilidade de revogação simples
+
+**Direitos do Titular**
+
+* **Acesso:** API para consulta de dados pessoais
+* **Correção:** Interface para edição de perfil
+* **Exclusão:** Funcionalidade de *delete account*
+* **Portabilidade:** Export de dados em formato estruturado
+
+**Segurança Técnica**
+
+* Criptografia em trânsito (HTTPS)
+* Pseudonimização de dados não críticos
+* Logs de auditoria para acesso a dados pessoais
+* Backup com mesmas proteções dos dados originais
+
+#### Marco Civil da Internet
+
+**Neutralidade**
+
+* Tratamento equitativo de todos os usuários
+* Sem discriminação por conteúdo ou origem
+* Transparência em algoritmos de ordenação
+
+**Privacidade**
+
+* Comunicação criptografada
+* Não compartilhamento com terceiros sem consentimento
+* Logs mínimos necessários para operação
+
+#### Código de Defesa do Consumidor
+
+**Transparência Financeira**
+
+* Exibição clara de taxas e comissões
+* Detalhamento do processo de pagamento
+* Política de reembolso explícita
+
+**Informações Claras**
+
+* Descrições precisas de campanhas
+* Status de projetos atualizados
+* Canais de contato acessíveis
+
+#### Regulamentação do Banco Central
+
+**PCI DSS Compliance**
+
+* Não armazenamento de dados de cartão
+* Delegação completa ao Stripe
+* Certificação SSL/TLS adequada
+
+**Prevenção à Lavagem de Dinheiro**
+
+* Limites de transação apropriados
+* Logs de transações para auditoria
+* Cooperação com autoridades quando necessário\*\*
+
