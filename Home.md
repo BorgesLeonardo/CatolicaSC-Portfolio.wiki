@@ -10,7 +10,7 @@ Data de Entrega: 29/11/2025.
 
 Este documento apresenta os fundamentos teóricos e técnicos para o desenvolvimento de uma aplicação web de crowdfunding. O objetivo principal é oferecer uma plataforma intuitiva e acessível, permitindo que usuários registrem seus próprios projetos e contribuam financeiramente com iniciativas de terceiros.
 
-## Introdução
+## 1. Introdução
 
 O crowdfunding é uma técnica de financiamento coletivo que permite a colaboração voluntária de pessoas em projetos através de doações financeiras.  Com o progresso tecnológico e o aumento da conectividade digital, este modelo tornou-se popular globalmente, sobretudo por meio de plataformas digitais que simplificam a interação entre os idealizadores e os apoiadores.
 
