@@ -1,7 +1,7 @@
 > [!Note]  
 > FAQ
 
-Wiki
+## Wiki
 
 - [Documentação](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/wiki)
 - [Descrição do Projeto](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/wiki/2.-Descri%C3%A7%C3%A3o-Projeto)
