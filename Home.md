@@ -1,1 +1,1 @@
-.
+Bem-vindo a Wiki do Just Founders.
