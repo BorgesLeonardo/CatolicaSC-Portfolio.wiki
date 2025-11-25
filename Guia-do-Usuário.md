@@ -35,9 +35,9 @@ Bem-vinda(o) ao Guia do Usuário do Just Founders! Este guia explica como navega
 - **Segurança**: a autenticação é feita por provedor confiável; evite compartilhar suas credenciais. Você pode sair a qualquer momento pelo menu da conta.
 - **Redirecionamento pós-login**: se você iniciou uma ação que exige login (ex.: apoiar um projeto), ao entrar será redirecionado automaticamente ao destino.
   
-  ![Tela de login — Just Founders](imagens/Entrar.png)
+  ![Tela de login — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/sign-in.png)
   
-  ![Tela de cadastro — Just Founders](imagens/Cadastrar.png)
+  ![Tela de cadastro — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/sign-up.png)
 
 ## Navegação e páginas principais
 - **Página inicial**: [https://www.justfounders.com.br/#/](https://www.justfounders.com.br/#/) — destaques e atalhos de navegação.
@@ -58,9 +58,9 @@ Bem-vinda(o) ao Guia do Usuário do Just Founders! Este guia explica como navega
   - [https://www.justfounders.com.br/#/guides/goal-deadline](https://www.justfounders.com.br/#/guides/goal-deadline) — meta e prazo
   - [https://www.justfounders.com.br/#/guides/trust](https://www.justfounders.com.br/#/guides/trust) — confiança e credibilidade
   
-  ![Página inicial — Just Founders](docs/images/home.png)
+  ![Página inicial — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/Home.png)
   
-  ![Lista de campanhas — Just Founders](docs/images/campaigns-list.png)
+  ![Lista de campanhas — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/ListaCampanhas.png)
 
 ## Apoiar uma campanha (passo a passo)
 - **Início**: na página do projeto (`#/projects/:id`), escolha o valor e clique em “Apoiar” (ou similar). Exemplo de detalhe:
@@ -75,11 +75,11 @@ Bem-vinda(o) ao Guia do Usuário do Just Founders! Este guia explica como navega
 - **Recibos**: você receberá confirmação pelo próprio fluxo e/ou por e-mail, conforme disponibilidade.
 - **Privacidade**: pagamentos são processados por parceiro seguro; não armazenamos dados sensíveis do cartão.
   
-  ![Detalhe da campanha — Just Founders](docs/images/campaign-detail.png)
+  ![Detalhe da campanha — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/DetalhesCampanha.png)
   
-  ![Modal de contribuição — Just Founders](docs/images/contribute-modal.png)
+  ![Modal de contribuição — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/ContribuirCampanha.png)
   
-  ![Checkout de pagamento — Just Founders](docs/images/checkout-stripe.png)
+  ![Checkout de pagamento — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/Checkout.png)
 
 ## Assinaturas recorrentes
 - **Assinar**: para projetos que oferecem planos recorrentes, o fluxo inicia no detalhe do projeto e pode solicitar confirmação adicional.
@@ -87,6 +87,8 @@ Bem-vinda(o) ao Guia do Usuário do Just Founders! Este guia explica como navega
   - Sucesso: [https://www.justfounders.com.br/#/subscribe/success](https://www.justfounders.com.br/#/subscribe/success)
   - Cancelamento: [https://www.justfounders.com.br/#/subscribe/cancel](https://www.justfounders.com.br/#/subscribe/cancel)
 - **Gerenciamento**: [https://www.justfounders.com.br/#/subscriptions](https://www.justfounders.com.br/#/subscriptions) — pause, retome ou cancele (conforme plano e período vigente).
+
+![Assinatura — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/Assinatura.png)
 
 ## Dashboard
 - O Dashboard reúne métricas e atalhos importantes após o login:
@@ -104,15 +106,15 @@ Bem-vinda(o) ao Guia do Usuário do Just Founders! Este guia explica como navega
 - **Gerenciar**: [https://www.justfounders.com.br/#/me](https://www.justfounders.com.br/#/me) — acompanhe status, edite conteúdo e monitore resultados.
 - **Boas práticas**: veja os guias em [https://www.justfounders.com.br/#/guides](https://www.justfounders.com.br/#/guides) para melhorar conversão e confiança.
   
-  ![Minhas campanhas — Just Founders](docs/images/my-campaigns.png)
+  ![Minhas campanhas — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/MinhasCampanhas.png)
   
-  ![Editar campanha — Just Founders](docs/images/edit-campaign.png)
+  ![Editar campanha — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/EditarCampanha.png)
 
 ## Favoritos
 - **Salvar**: na lista ou no detalhe do projeto, use a ação “Favoritar” para acompanhar depois.
 - **Acessar**: [https://www.justfounders.com.br/#/favorites](https://www.justfounders.com.br/#/favorites) — reúna projetos que você quer acompanhar.
   
-  ![Campanhas favoritas — Just Founders](docs/images/favorites.png)
+  ![Campanhas favoritas — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/Favorito.png)
 
 ## Dashboard (admin/organizações)
 - Alguns perfis verão áreas avançadas:
@@ -121,7 +123,7 @@ Bem-vinda(o) ao Guia do Usuário do Just Founders! Este guia explica como navega
   - [https://www.justfounders.com.br/#/dashboard/contributions](https://www.justfounders.com.br/#/dashboard/contributions) — contribuições
 - O acesso é restrito a contas com permissão.
   
-  ![Dashboard — Just Founders](docs/images/dashboard.png)
+  ![Dashboard — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/Dashboard.png)
 
 ## Conexão de recebíveis
 - Criadores podem conectar uma conta de pagamentos para receber:
