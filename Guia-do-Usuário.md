@@ -123,7 +123,7 @@ Bem-vinda(o) ao Guia do Usuário do Just Founders! Este guia explica como navega
   - [https://www.justfounders.com.br/#/dashboard/contributions](https://www.justfounders.com.br/#/dashboard/contributions) — contribuições
 - O acesso é restrito a contas com permissão.
   
-  ![Dashboard — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/Dashboard.png)
+  ![Dashboard — Just Founders](https://github.com/BorgesLeonardo/CatolicaSC-Portfolio/blob/main/imagens/Dashboard.png)
 
 ## Conexão de recebíveis
 - Criadores podem conectar uma conta de pagamentos para receber:
