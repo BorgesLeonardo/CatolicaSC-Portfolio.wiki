@@ -35,9 +35,9 @@ Bem-vinda(o) ao Guia do Usuário do Just Founders! Este guia explica como navega
 - **Segurança**: a autenticação é feita por provedor confiável; evite compartilhar suas credenciais. Você pode sair a qualquer momento pelo menu da conta.
 - **Redirecionamento pós-login**: se você iniciou uma ação que exige login (ex.: apoiar um projeto), ao entrar será redirecionado automaticamente ao destino.
   
-  ![Tela de login — Just Founders](docs/images/sign-in.png)
+  ![Tela de login — Just Founders](imagens/Entrar.png)
   
-  ![Tela de cadastro — Just Founders](docs/images/sign-up.png)
+  ![Tela de cadastro — Just Founders](imagens/Cadastrar.png)
 
 ## Navegação e páginas principais
 - **Página inicial**: [https://www.justfounders.com.br/#/](https://www.justfounders.com.br/#/) — destaques e atalhos de navegação.
